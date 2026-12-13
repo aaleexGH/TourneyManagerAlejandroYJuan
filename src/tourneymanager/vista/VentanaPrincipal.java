@@ -55,6 +55,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         configurarTablas();
         configurarMaestroDetalle();
         configurarBusqueda();
+        configurarPopup();
         cargarDatos();
         setLocationRelativeTo(null);
     }
@@ -308,6 +309,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 cargarDatos();
             }
         }
+    }
+
+    private void configurarPopup() {
+        tablaEquipos.setComponentPopupMenu(popupTabla);
+        tablaTorneos.setComponentPopupMenu(popupTabla);
+        tablaInscripciones.setComponentPopupMenu(popupTabla);
     }
 
     /**
