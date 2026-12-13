@@ -87,7 +87,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     private void cargarTorneos() {
-        modeloTorneos.setTorneos(torneoDAO.listar(), nombresJuegos());
+        String texto = txtBuscarTorneo.getText().trim();
+        if (texto.isEmpty()) {
+
+            modeloTorneos.setTorneos(torneoDAO.listar(), nombresJuegos());
+        } else {
+            modeloTorneos.setTorneos(torneoDAO.buscar(texto), nombresJuegos());
+        }
     }
 
     private Map<Integer, String> nombresJuegos() {
@@ -237,6 +243,21 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             @Override
             public void removeUpdate(DocumentEvent evento) {
                 cargarEquipos();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent evento) {
+            }
+        });
+        txtBuscarTorneo.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent evento) {
+                cargarTorneos();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent evento) {
+                cargarTorneos();
             }
 
             @Override
