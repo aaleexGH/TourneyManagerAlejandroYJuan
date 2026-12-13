@@ -12,8 +12,11 @@ import java.io.File;
 import modelo.Juego;
 import modelo.Rol;
 import java.util.List;
-import es.izquierdofp.tourneymanager.modelo.Equipo;
-import es.izquierdofp.tourneymanager.modelo.Jugador;
+import modelo.Equipo;
+import modelo.Jugador;
+import modelo.Inscripcion;
+import modelo.Torneo;
+import java.time.LocalDate;
 
 /**
  *
@@ -190,6 +193,45 @@ public class DatabaseManager {
         jugadorDAO.insertar(new Jugador(heretics, titular, "Flakked", "Víctor Lirola Tortosa", 27));
         jugadorDAO.insertar(new Jugador(heretics, titular, "Kaiser", "Norman Kaiser", 28));
         jugadorDAO.insertar(new Jugador(heretics, titular, "Evi", "Shunsuke Murase", 31));
+
+        int leagueOfLegends = juegos.get(0).getId();
+        int valorant = juegos.get(1).getId();
+        int rocketLeague = juegos.get(2).getId();
+        int eaSportsFc = juegos.get(3).getId();
+        LocalDate hoy = LocalDate.now();
+        int ewc = torneoDAO.insertar(new Torneo("Esports World Cup", leagueOfLegends, hoy.minusDays(70).toString(), 1500000, false));
+        int masters = torneoDAO.insertar(new Torneo("VCT Masters", valorant, hoy.minusDays(40).toString(), 1000000, false));
+        int lecFinals = torneoDAO.insertar(new Torneo("LEC Season Finals", leagueOfLegends, hoy.minusDays(15).toString(), 250000, false));
+        int fcProOpen = torneoDAO.insertar(new Torneo("FC Pro Open", eaSportsFc, hoy.plusDays(3).toString(), 100000, true));
+        int rlcs = torneoDAO.insertar(new Torneo("RLCS Major", rocketLeague, hoy.plusDays(30).toString(), 300000, false));
+        int worlds = torneoDAO.insertar(new Torneo("Worlds", leagueOfLegends, hoy.plusDays(60).toString(), 5000000, false));
+
+        InscripcionDAO inscripcionDAO = new InscripcionDAO();
+        inscripcionDAO.insertar(new Inscripcion(t1, ewc, 1));
+        inscripcionDAO.insertar(new Inscripcion(genG, ewc, 2));
+        inscripcionDAO.insertar(new Inscripcion(g2, ewc, 3));
+        inscripcionDAO.insertar(new Inscripcion(karmine, ewc, 4));
+        inscripcionDAO.insertar(new Inscripcion(fnatic, ewc, 5));
+        inscripcionDAO.insertar(new Inscripcion(t1, masters, 1));
+        inscripcionDAO.insertar(new Inscripcion(g2, masters, 2));
+        inscripcionDAO.insertar(new Inscripcion(heretics, masters, 3));
+        inscripcionDAO.insertar(new Inscripcion(fnatic, masters, 4));
+        inscripcionDAO.insertar(new Inscripcion(vitality, masters, 5));
+        inscripcionDAO.insertar(new Inscripcion(g2, lecFinals, 1));
+        inscripcionDAO.insertar(new Inscripcion(koi, lecFinals, 2));
+        inscripcionDAO.insertar(new Inscripcion(karmine, lecFinals, 3));
+        inscripcionDAO.insertar(new Inscripcion(fnatic, lecFinals, 4));
+        inscripcionDAO.insertar(new Inscripcion(vitality, lecFinals, 5));
+        inscripcionDAO.insertar(new Inscripcion(fnatic, fcProOpen, null));
+        inscripcionDAO.insertar(new Inscripcion(g2, fcProOpen, null));
+        inscripcionDAO.insertar(new Inscripcion(heretics, fcProOpen, null));
+        inscripcionDAO.insertar(new Inscripcion(koi, fcProOpen, null));
+        inscripcionDAO.insertar(new Inscripcion(vitality, rlcs, null));
+        inscripcionDAO.insertar(new Inscripcion(karmine, rlcs, null));
+        inscripcionDAO.insertar(new Inscripcion(g2, rlcs, null));
+        inscripcionDAO.insertar(new Inscripcion(t1, worlds, null));
+        inscripcionDAO.insertar(new Inscripcion(genG, worlds, null));
+        inscripcionDAO.insertar(new Inscripcion(g2, worlds, null));
 
     }
 }
