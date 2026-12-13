@@ -12,6 +12,8 @@ import java.io.File;
 import modelo.Juego;
 import modelo.Rol;
 import java.util.List;
+import es.izquierdofp.tourneymanager.modelo.Equipo;
+import es.izquierdofp.tourneymanager.modelo.Jugador;
 
 /**
  *
@@ -135,5 +137,59 @@ public class DatabaseManager {
         if (juegos.size() < 5 || roles.size() < 4) {
             return;
         }
+
+        int t1 = equipoDAO.insertar(new Equipo("T1", "Seúl", 2004, null));
+        int genG = equipoDAO.insertar(new Equipo("Gen.G", "Seúl", 2017, null));
+        int g2 = equipoDAO.insertar(new Equipo("G2 Esports", "Berlín", 2014, null));
+        int fnatic = equipoDAO.insertar(new Equipo("Fnatic", "Londres", 2004, null));
+        int vitality = equipoDAO.insertar(new Equipo("Team Vitality", "París", 2013, null));
+        int karmine = equipoDAO.insertar(new Equipo("Karmine Corp", "París", 2020, null));
+        int koi = equipoDAO.insertar(new Equipo("Movistar KOI", "Barcelona", 2021, null));
+        int heretics = equipoDAO.insertar(new Equipo("Team Heretics", "Madrid", 2016, null));
+
+        int capitan = roles.get(0).getId();
+        int titular = roles.get(1).getId();
+        int entrenador = roles.get(3).getId();
+        JugadorDAO jugadorDAO = new JugadorDAO();
+        jugadorDAO.insertar(new Jugador(t1, capitan, "Faker", "Lee Sang-hyeok", 30));
+        jugadorDAO.insertar(new Jugador(t1, titular, "Doran", "Choi Hyeon-joon", 26));
+        jugadorDAO.insertar(new Jugador(t1, titular, "Oner", "Mun Hyeon-jun", 23));
+        jugadorDAO.insertar(new Jugador(t1, titular, "Gumayusi", "Lee Min-hyeong", 24));
+        jugadorDAO.insertar(new Jugador(t1, titular, "Keria", "Ryu Min-seok", 24));
+        jugadorDAO.insertar(new Jugador(t1, entrenador, "kkOma", "Kim Jeong-gyun", 36));
+        jugadorDAO.insertar(new Jugador(genG, capitan, "Chovy", "Jeong Ji-hoon", 25));
+        jugadorDAO.insertar(new Jugador(genG, titular, "Kiin", "Kim Gi-in", 27));
+        jugadorDAO.insertar(new Jugador(genG, titular, "Canyon", "Kim Geon-bu", 25));
+        jugadorDAO.insertar(new Jugador(genG, titular, "Ruler", "Park Jae-hyuk", 27));
+        jugadorDAO.insertar(new Jugador(genG, titular, "Duro", "Ju Min-gyu", 24));
+        jugadorDAO.insertar(new Jugador(g2, capitan, "Caps", "Rasmus Winther", 27));
+        jugadorDAO.insertar(new Jugador(g2, titular, "BrokenBlade", "Sergen Çelik", 26));
+        jugadorDAO.insertar(new Jugador(g2, titular, "SkewMond", "Rudy Semaan", 22));
+        jugadorDAO.insertar(new Jugador(g2, titular, "Hans Sama", "Steven Liv", 27));
+        jugadorDAO.insertar(new Jugador(g2, titular, "Labrov", "Labros Papoutsakis", 24));
+        jugadorDAO.insertar(new Jugador(g2, entrenador, "Dylan Falco", "Dylan Falco", 33));
+        jugadorDAO.insertar(new Jugador(fnatic, capitan, "Razork", "Iván Martín Díaz", 26));
+        jugadorDAO.insertar(new Jugador(fnatic, titular, "Oscarinin", "Óscar Muñoz Jiménez", 23));
+        jugadorDAO.insertar(new Jugador(fnatic, titular, "Upset", "Elias Lipp", 26));
+        jugadorDAO.insertar(new Jugador(fnatic, titular, "Mikyx", "Mihael Mehle", 28));
+        jugadorDAO.insertar(new Jugador(vitality, capitan, "Vetheo", "Vincent Berrié", 24));
+        jugadorDAO.insertar(new Jugador(vitality, titular, "Carzzy", "Matyáš Orság", 25));
+        jugadorDAO.insertar(new Jugador(vitality, titular, "Hylissang", "Zdravets Galabov", 31));
+        jugadorDAO.insertar(new Jugador(karmine, capitan, "Targamas", "Raphaël Crabbé", 26));
+        jugadorDAO.insertar(new Jugador(karmine, titular, "Canna", "Kim Chang-dong", 26));
+        jugadorDAO.insertar(new Jugador(karmine, titular, "Yike", "Martin Sundelin", 26));
+        jugadorDAO.insertar(new Jugador(karmine, titular, "Vladi", "Vladimiros Kourtidis", 21));
+        jugadorDAO.insertar(new Jugador(karmine, titular, "Caliste", "Caliste Henry-Hennebert", 20));
+        jugadorDAO.insertar(new Jugador(koi, capitan, "Elyoya", "Javier Prades Batalla", 26));
+        jugadorDAO.insertar(new Jugador(koi, titular, "Myrwn", "Alex Pastor Villarejo", 25));
+        jugadorDAO.insertar(new Jugador(koi, titular, "Jojopyun", "Joseph Joon Pyun", 21));
+        jugadorDAO.insertar(new Jugador(koi, titular, "Supa", "David Martínez García", 24));
+        jugadorDAO.insertar(new Jugador(koi, titular, "Alvaro", "Álvaro Fernández del Amo", 23));
+        jugadorDAO.insertar(new Jugador(heretics, capitan, "Perkz", "Luka Perković", 28));
+        jugadorDAO.insertar(new Jugador(heretics, titular, "Jankos", "Marcin Jankowski", 31));
+        jugadorDAO.insertar(new Jugador(heretics, titular, "Flakked", "Víctor Lirola Tortosa", 27));
+        jugadorDAO.insertar(new Jugador(heretics, titular, "Kaiser", "Norman Kaiser", 28));
+        jugadorDAO.insertar(new Jugador(heretics, titular, "Evi", "Shunsuke Murase", 31));
+
     }
 }
