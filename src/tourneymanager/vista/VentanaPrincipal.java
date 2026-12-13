@@ -240,9 +240,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         btnAnyadirJugador = new javax.swing.JButton();
         btnEditarJugador = new javax.swing.JButton();
         btnQuitarJugador = new javax.swing.JButton();
+        panelBuscarEquipos = new javax.swing.JPanel();
+        lblBuscarEquipo = new javax.swing.JLabel();
+        txtBuscarEquipo = new javax.swing.JTextField();
         panelTorneos = new javax.swing.JPanel();
         scrollTorneos = new javax.swing.JScrollPane();
         tablaTorneos = new javax.swing.JTable();
+        panelBuscarTorneos = new javax.swing.JPanel();
+        lblBuscarTorneo = new javax.swing.JLabel();
+        txtBuscarTorneo = new javax.swing.JTextField();
         panelInscripciones = new javax.swing.JPanel();
         scrollInscripciones = new javax.swing.JScrollPane();
         tablaInscripciones = new javax.swing.JTable();
@@ -312,6 +318,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         panelEquipos.add(splitEquipos, java.awt.BorderLayout.CENTER);
 
+        panelBuscarEquipos.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        lblBuscarEquipo.setText("Buscar (nombre o ciudad):");
+        panelBuscarEquipos.add(lblBuscarEquipo);
+
+        txtBuscarEquipo.setColumns(25);
+        panelBuscarEquipos.add(txtBuscarEquipo);
+
+        panelEquipos.add(panelBuscarEquipos, java.awt.BorderLayout.NORTH);
+
         tabPrincipal.addTab("Equipos", panelEquipos);
 
         panelTorneos.setLayout(new java.awt.BorderLayout());
@@ -332,6 +348,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         scrollTorneos.setViewportView(tablaTorneos);
 
         panelTorneos.add(scrollTorneos, java.awt.BorderLayout.CENTER);
+
+        panelBuscarTorneos.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        lblBuscarTorneo.setText("Buscar (nombre):");
+        panelBuscarTorneos.add(lblBuscarTorneo);
+
+        txtBuscarTorneo.setColumns(25);
+        panelBuscarTorneos.add(txtBuscarTorneo);
+
+        panelTorneos.add(panelBuscarTorneos, java.awt.BorderLayout.NORTH);
 
         tabPrincipal.addTab("Torneos", panelTorneos);
 
@@ -378,7 +404,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton btnAnyadirJugador;
     private javax.swing.JButton btnEditarJugador;
     private javax.swing.JButton btnQuitarJugador;
+    private javax.swing.JLabel lblBuscarEquipo;
+    private javax.swing.JLabel lblBuscarTorneo;
     private javax.swing.JPanel panelBotonesJugadores;
+    private javax.swing.JPanel panelBuscarEquipos;
+    private javax.swing.JPanel panelBuscarTorneos;
     private javax.swing.JPanel panelEquipos;
     private javax.swing.JPanel panelInscripciones;
     private javax.swing.JPanel panelJugadores;
@@ -393,5 +423,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JTable tablaInscripciones;
     private javax.swing.JTable tablaJugadores;
     private javax.swing.JTable tablaTorneos;
+    private javax.swing.JTextField txtBuscarEquipo;
+    private javax.swing.JTextField txtBuscarTorneo;
     // End of variables declaration//GEN-END:variables
 }
