@@ -8,6 +8,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.io.File;
 
 /**
  *
@@ -16,7 +17,7 @@ import java.sql.Statement;
 public class DatabaseManager {
 
     private static String ruta = System.getProperty("user.home") + "/.tourneymanager/tourneymanager.db";
-    
+
     private static final String SQL_JUEGO = """
             CREATE TABLE IF NOT EXISTS juego (
               id      INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -72,7 +73,7 @@ public class DatabaseManager {
               edad       INTEGER NOT NULL CHECK (edad BETWEEN 14 AND 60)
             );
             """;
-    
+
     public static void setRutaBD(String ruta) {
         DatabaseManager.ruta = ruta;
     }
@@ -84,5 +85,20 @@ public class DatabaseManager {
         }
         return conexion;
     }
-    
+
+    public static void inicializar() {
+       
+        new File(ruta).getParentFile().mkdirs();
+        
+        try (Connection conexion = getConnection(); Statement sentencia = conexion.createStatement()) {
+            sentencia.execute(SQL_JUEGO);
+            sentencia.execute(SQL_ROL);
+            sentencia.execute(SQL_EQUIPO);
+            sentencia.execute(SQL_TORNEO);
+            sentencia.execute(SQL_INSCRIPCION);
+            sentencia.execute(SQL_JUGADOR);
+        } catch (SQLException error) {
+            System.err.println("Error: " + error.getMessage());
+        }
+    }
 }
