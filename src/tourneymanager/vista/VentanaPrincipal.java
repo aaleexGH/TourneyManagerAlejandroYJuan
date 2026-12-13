@@ -369,6 +369,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 escritor.print(campo(modelo.getColumnName(columna)));
             }
             escritor.println();
+            for (int fila = 0; fila < modelo.getRowCount(); fila++) {
+                for (int columna = 0; columna < modelo.getColumnCount(); columna++) {
+                    if (columna > 0) {
+                        escritor.print(";");
+                    }
+                    escritor.print(campo(modelo.getValueAt(fila, columna)));
+                }
+                escritor.println();
+            }
             JOptionPane.showMessageDialog(this, "Exportado a:\n" + archivo.getAbsolutePath());
         } catch (IOException error) {
             mostrarError("No se ha podido exportar el archivo.");
