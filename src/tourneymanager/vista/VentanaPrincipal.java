@@ -19,6 +19,7 @@ import tourneymanager.modelo.Torneo;
 import java.util.Map;
 import tourneymanager.modelo.Inscripcion;
 import javax.swing.JOptionPane;
+import tourneymanager.modelo.Rol;
 
 /**
  *
@@ -37,6 +38,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private EquiposTableModel modeloEquipos;
     private TorneosTableModel modeloTorneos;
     private InscripcionesTableModel modeloInscripciones;
+    private JugadoresTableModel modeloJugadores;
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
@@ -57,6 +59,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         tablaTorneos.setModel(modeloTorneos);
         modeloInscripciones = new InscripcionesTableModel(new ArrayList<>(), new HashMap<>(), new HashMap<>());
         tablaInscripciones.setModel(modeloInscripciones);
+        modeloJugadores = new JugadoresTableModel(new ArrayList<>(), new HashMap<>());
+        tablaJugadores.setModel(modeloJugadores);
     }
 
     private void cargarDatos() {
@@ -129,6 +133,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         int respuesta = JOptionPane.showConfirmDialog(this, mensaje, "Confirmar eliminación",
                 JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
         return respuesta == JOptionPane.YES_OPTION;
+    }
+
+    private Map<Integer, String> nombresRoles() {
+        Map<Integer, String> nombres = new HashMap<>();
+        for (Rol rol : rolDAO.listar()) {
+            nombres.put(rol.getId(), rol.getNombre());
+        }
+        return nombres;
     }
 
     /**
