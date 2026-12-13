@@ -81,6 +81,70 @@ public class JugadorDAO {
         return null;
     }
 
+    // Insertar jugador
+    public int insertar(Jugador jugador) {
+        String sql = "INSERT INTO jugador(equipo_id, rol_id, nick, nombre, edad) VALUES(?,?,?,?,?)";
+        try (Connection conexion = DatabaseManager.getConnection(); PreparedStatement sentencia = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            sentencia.setInt(1, jugador.getEquipoId());
+            sentencia.setInt(2, jugador.getRolId());
+            sentencia.setString(3, jugador.getNick());
+            sentencia.setString(4, jugador.getNombre());
+            sentencia.setInt(5, jugador.getEdad());
+            sentencia.executeUpdate();
+            try (ResultSet claves = sentencia.getGeneratedKeys()) {
+                if (claves.next()) {
+                    jugador.setId(claves.getInt(1));
+                    return jugador.getId();
+                }
+            }
+        } catch (SQLException error) {
+            System.err.println("Error: " + error.getMessage());
+        }
+        return -1;
+    }
+
+    // actualizar jugador por id
+    public boolean actualizar(Jugador jugador) {
+        String sql = "UPDATE jugador SET equipo_id=?, rol_id=?, nick=?, nombre=?, edad=? WHERE id=?";
+        try (Connection conexion = DatabaseManager.getConnection(); PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+            sentencia.setInt(1, jugador.getEquipoId());
+            sentencia.setInt(2, jugador.getRolId());
+            sentencia.setString(3, jugador.getNick());
+            sentencia.setString(4, jugador.getNombre());
+            sentencia.setInt(5, jugador.getEdad());
+            sentencia.setInt(6, jugador.getId());
+            return sentencia.executeUpdate() > 0;
+        } catch (SQLException error) {
+            System.err.println("Error: " + error.getMessage());
+        }
+        return false;
+    }
+
+    // Eliminar jugador por ID
+    public boolean eliminar(int id) {
+        String sql = "DELETE FROM jugador WHERE id = ?";
+        try (Connection conexion = DatabaseManager.getConnection(); PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+            sentencia.setInt(1, id);
+            return sentencia.executeUpdate() > 0;
+        } catch (SQLException error) {
+            System.err.println("Error: " + error.getMessage());
+        }
+        return false;
+    }
+
+    // COntar numero de jugadores
+    public int contar() {
+        String sql = "SELECT COUNT(*) FROM jugador";
+        try (Connection conexion = DatabaseManager.getConnection(); Statement sentencia = conexion.createStatement(); ResultSet resultado = sentencia.executeQuery(sql)) {
+            if (resultado.next()) {
+                return resultado.getInt(1);
+            }
+        } catch (SQLException error) {
+            System.err.println("Error: " + error.getMessage());
+        }
+        return 0;
+    }
+
     // Funcion mapear
     private Jugador mapear(ResultSet resultado) throws SQLException {
         Jugador jugador = new Jugador();
