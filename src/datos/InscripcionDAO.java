@@ -15,6 +15,10 @@ import java.util.List;
  */
 public class InscripcionDAO {
 
+    public static final int MAX_EQUIPOS = 16;
+
+    private final EstadisticasDAO estadisticasDAO = new EstadisticasDAO();
+
     public List<Inscripcion> listar() {
         List<Inscripcion> lista = new ArrayList<>();
         String sql = "SELECT * FROM inscripcion ORDER BY torneo_id, posicion IS NULL, posicion";
@@ -54,12 +58,19 @@ public class InscripcionDAO {
 
     public int insertar(Inscripcion inscripcion) {
 
+        if (estadisticasDAO.equiposInscritos(inscripcion.getTorneoId()) >= MAX_EQUIPOS) {
+            return -1;
+        }
+        if (posicionOcupada(inscripcion)) {
+            return -1;
+        }
+
         String sql = "INSERT INTO inscripcion(equipo_id, torneo_id, posicion) VALUES(?,?,?)";
-        
+
         try (Connection conexion = DatabaseManager.getConnection(); PreparedStatement sentencia = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             sentencia.setInt(1, inscripcion.getEquipoId());
             sentencia.setInt(2, inscripcion.getTorneoId());
-            
+
             if (inscripcion.getPosicion() == null) {
                 sentencia.setNull(3, Types.INTEGER);
             } else {
@@ -68,7 +79,7 @@ public class InscripcionDAO {
             sentencia.executeUpdate();
             try (ResultSet claves = sentencia.getGeneratedKeys()) {
                 if (claves.next()) {
-                    inscripcion.setId(claves.getInt(1));  
+                    inscripcion.setId(claves.getInt(1));
                     return inscripcion.getId();
                 }
             }
@@ -79,6 +90,9 @@ public class InscripcionDAO {
     }
 
     public boolean actualizar(Inscripcion inscripcion) {
+        if (posicionOcupada(inscripcion)) {
+            return false;
+        }
 
         String sql = "UPDATE inscripcion SET equipo_id=?, torneo_id=?, posicion=? WHERE id=?";
         try (Connection conexion = DatabaseManager.getConnection(); PreparedStatement sentencia = conexion.prepareStatement(sql)) {
@@ -118,6 +132,26 @@ public class InscripcionDAO {
             System.err.println("Error: " + error.getMessage());
         }
         return 0;
+    }
+
+    public boolean posicionOcupada(Inscripcion inscripcion) {
+        if (inscripcion.getPosicion() == null) {
+            return false;
+        }
+        String sql = "SELECT COUNT(*) FROM inscripcion WHERE torneo_id = ? AND posicion = ? AND id <> ?";
+        try (Connection conexion = DatabaseManager.getConnection(); PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+            sentencia.setInt(1, inscripcion.getTorneoId());
+            sentencia.setInt(2, inscripcion.getPosicion());
+            sentencia.setInt(3, inscripcion.getId());
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                if (resultado.next()) {
+                    return resultado.getInt(1) > 0;
+                }
+            }
+        } catch (SQLException error) {
+            System.err.println("Error: " + error.getMessage());
+        }
+        return false;
     }
 
     private List<Inscripcion> listarPor(String sql, int valor) {
