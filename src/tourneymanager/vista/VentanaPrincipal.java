@@ -74,6 +74,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         cargarEquipos();
         cargarTorneos();
         modeloInscripciones.setInscripciones(inscripcionDAO.listar(), nombresEquipos(), nombresTorneos());
+        actualizarEstadisticas();
     }
 
     private void cargarEquipos() {
@@ -264,6 +265,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             public void changedUpdate(DocumentEvent evento) {
             }
         });
+    }
+
+    private void actualizarEstadisticas() {
+        int equipos = equipoDAO.contar();
+        int torneos = torneoDAO.contar();
+        int inscripciones = inscripcionDAO.contar();
+        lblEquipos.setText("  Equipos: " + equipos);
+        lblTorneos.setText("  |  Torneos: " + torneos);
+        lblInscripciones.setText("  |  Inscripciones: " + inscripciones);
     }
 
     /**
