@@ -5,6 +5,8 @@
 package datos;
 
 import java.sql.*;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  *
@@ -38,4 +40,23 @@ public class EstadisticasDAO {
         }
         return 0.0;
     }
+
+    public Map<String, Integer> ranking() {
+        Map<String, Integer> ranking = new LinkedHashMap<>();
+        String sql = "SELECT e.nombre, "
+                + "SUM(CASE i.posicion WHEN 1 THEN 10 WHEN 2 THEN 6 WHEN 3 THEN 4 ELSE 1 END) AS puntos "
+                + "FROM inscripcion i JOIN equipo e ON e.id = i.equipo_id "
+                + "WHERE i.posicion IS NOT NULL "
+                + "GROUP BY e.id, e.nombre "
+                + "ORDER BY puntos DESC, e.nombre";
+        try (Connection conexion = DatabaseManager.getConnection(); Statement sentencia = conexion.createStatement(); ResultSet resultado = sentencia.executeQuery(sql)) {
+            while (resultado.next()) {
+                ranking.put(resultado.getString("nombre"), resultado.getInt("puntos"));
+            }
+        } catch (SQLException error) {
+            System.err.println("Error: " + error.getMessage());
+        }
+        return ranking;
+    }
+
 }
