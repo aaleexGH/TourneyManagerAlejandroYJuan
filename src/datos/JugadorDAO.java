@@ -15,6 +15,8 @@ import java.util.List;
  */
 public class JugadorDAO {
 
+    public static final int MAX_JUGADORES = 7;
+
     // Ordenar jugadores por idequipo y nick
     public List<Jugador> listar() {
         List<Jugador> lista = new ArrayList<>();
@@ -83,6 +85,9 @@ public class JugadorDAO {
 
     // Insertar jugador
     public int insertar(Jugador jugador) {
+        if (contarPorEquipo(jugador.getEquipoId()) >= MAX_JUGADORES) {
+            return -1;
+        }
         String sql = "INSERT INTO jugador(equipo_id, rol_id, nick, nombre, edad) VALUES(?,?,?,?,?)";
         try (Connection conexion = DatabaseManager.getConnection(); PreparedStatement sentencia = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             sentencia.setInt(1, jugador.getEquipoId());
@@ -138,6 +143,22 @@ public class JugadorDAO {
         try (Connection conexion = DatabaseManager.getConnection(); Statement sentencia = conexion.createStatement(); ResultSet resultado = sentencia.executeQuery(sql)) {
             if (resultado.next()) {
                 return resultado.getInt(1);
+            }
+        } catch (SQLException error) {
+            System.err.println("Error: " + error.getMessage());
+        }
+        return 0;
+    }
+
+    // Contar jugadores por equipo
+    public int contarPorEquipo(int equipoId) {
+        String sql = "SELECT COUNT(*) FROM jugador WHERE equipo_id = ?";
+        try (Connection conexion = DatabaseManager.getConnection(); PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+            sentencia.setInt(1, equipoId);
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                if (resultado.next()) {
+                    return resultado.getInt(1);
+                }
             }
         } catch (SQLException error) {
             System.err.println("Error: " + error.getMessage());
