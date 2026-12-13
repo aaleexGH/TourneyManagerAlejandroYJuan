@@ -23,6 +23,8 @@ import tourneymanager.modelo.Rol;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import tourneymanager.modelo.Jugador;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 
 /**
  *
@@ -52,6 +54,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         initComponents();
         configurarTablas();
         configurarMaestroDetalle();
+        configurarBusqueda();
         cargarDatos();
         setLocationRelativeTo(null);
     }
@@ -74,7 +77,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     private void cargarEquipos() {
-        modeloEquipos.setEquipos(equipoDAO.listar());
+        String texto = txtBuscarEquipo.getText().trim();
+        if (texto.isEmpty()) {
+            modeloEquipos.setEquipos(equipoDAO.listar());
+        } else {
+            modeloEquipos.setEquipos(equipoDAO.buscar(texto));
+        }
         cargarJugadores();
     }
 
@@ -217,6 +225,24 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             jugadorDAO.eliminar(jugador.getId());
             cargarJugadores();
         }
+    }
+
+    private void configurarBusqueda() {
+        txtBuscarEquipo.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent evento) {
+                cargarEquipos();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent evento) {
+                cargarEquipos();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent evento) {
+            }
+        });
     }
 
     /**
