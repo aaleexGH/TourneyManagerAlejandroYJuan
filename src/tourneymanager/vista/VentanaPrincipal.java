@@ -25,6 +25,7 @@ import java.awt.event.MouseEvent;
 import tourneymanager.modelo.Jugador;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import javax.swing.JTable;
 
 /**
  *
@@ -315,6 +316,19 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         tablaEquipos.setComponentPopupMenu(popupTabla);
         tablaTorneos.setComponentPopupMenu(popupTabla);
         tablaInscripciones.setComponentPopupMenu(popupTabla);
+        MouseAdapter seleccionarFila = new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent evento) {
+                JTable tabla = (JTable) evento.getSource();
+                int fila = tabla.rowAtPoint(evento.getPoint());
+                if (fila >= 0) {
+                    tabla.setRowSelectionInterval(fila, fila);
+                }
+            }
+        };
+        tablaEquipos.addMouseListener(seleccionarFila);
+        tablaTorneos.addMouseListener(seleccionarFila);
+        tablaInscripciones.addMouseListener(seleccionarFila);
     }
 
     /**
@@ -664,7 +678,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_popEditarActionPerformed
 
     private void popEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_popEliminarActionPerformed
-        // TODO add your handling code here:
+        eliminarSeleccionado();
     }//GEN-LAST:event_popEliminarActionPerformed
 
 
