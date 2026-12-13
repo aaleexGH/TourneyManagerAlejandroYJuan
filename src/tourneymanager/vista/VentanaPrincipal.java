@@ -145,6 +145,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         splitEquipos = new javax.swing.JSplitPane();
         scrollEquipos = new javax.swing.JScrollPane();
         tablaEquipos = new javax.swing.JTable();
+        panelJugadores = new javax.swing.JPanel();
+        scrollJugadores = new javax.swing.JScrollPane();
+        tablaJugadores = new javax.swing.JTable();
+        panelBotonesJugadores = new javax.swing.JPanel();
+        btnAnyadirJugador = new javax.swing.JButton();
+        btnEditarJugador = new javax.swing.JButton();
+        btnQuitarJugador = new javax.swing.JButton();
         panelTorneos = new javax.swing.JPanel();
         scrollTorneos = new javax.swing.JScrollPane();
         tablaTorneos = new javax.swing.JTable();
@@ -178,6 +185,40 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         scrollEquipos.setViewportView(tablaEquipos);
 
         splitEquipos.setLeftComponent(scrollEquipos);
+
+        panelJugadores.setLayout(new java.awt.BorderLayout());
+
+        tablaJugadores.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        tablaJugadores.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        scrollJugadores.setViewportView(tablaJugadores);
+
+        panelJugadores.add(scrollJugadores, java.awt.BorderLayout.CENTER);
+
+        btnAnyadirJugador.setText("Añadir");
+        btnAnyadirJugador.addActionListener(this::btnAnyadirJugadorActionPerformed);
+        panelBotonesJugadores.add(btnAnyadirJugador);
+
+        btnEditarJugador.setText("Añadir");
+        btnEditarJugador.addActionListener(this::btnEditarJugadorActionPerformed);
+        panelBotonesJugadores.add(btnEditarJugador);
+
+        btnQuitarJugador.setText("Quitar");
+        btnQuitarJugador.addActionListener(this::btnQuitarJugadorActionPerformed);
+        panelBotonesJugadores.add(btnQuitarJugador);
+
+        panelJugadores.add(panelBotonesJugadores, java.awt.BorderLayout.SOUTH);
+
+        splitEquipos.setRightComponent(panelJugadores);
 
         panelEquipos.add(splitEquipos, java.awt.BorderLayout.CENTER);
 
@@ -230,18 +271,37 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnAnyadirJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnyadirJugadorActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnAnyadirJugadorActionPerformed
+
+    private void btnEditarJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarJugadorActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnEditarJugadorActionPerformed
+
+    private void btnQuitarJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarJugadorActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnQuitarJugadorActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAnyadirJugador;
+    private javax.swing.JButton btnEditarJugador;
+    private javax.swing.JButton btnQuitarJugador;
+    private javax.swing.JPanel panelBotonesJugadores;
     private javax.swing.JPanel panelEquipos;
     private javax.swing.JPanel panelInscripciones;
+    private javax.swing.JPanel panelJugadores;
     private javax.swing.JPanel panelTorneos;
     private javax.swing.JScrollPane scrollEquipos;
     private javax.swing.JScrollPane scrollInscripciones;
+    private javax.swing.JScrollPane scrollJugadores;
     private javax.swing.JScrollPane scrollTorneos;
     private javax.swing.JSplitPane splitEquipos;
     private javax.swing.JTabbedPane tabPrincipal;
     private javax.swing.JTable tablaEquipos;
     private javax.swing.JTable tablaInscripciones;
+    private javax.swing.JTable tablaJugadores;
     private javax.swing.JTable tablaTorneos;
     // End of variables declaration//GEN-END:variables
 }
