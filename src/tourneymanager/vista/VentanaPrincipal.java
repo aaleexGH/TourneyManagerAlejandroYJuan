@@ -4,12 +4,32 @@
  */
 package tourneymanager.vista;
 
+import tourneymanager.datos.EquipoDAO;
+import tourneymanager.datos.EstadisticasDAO;
+import tourneymanager.datos.InscripcionDAO;
+import tourneymanager.datos.JuegoDAO;
+import tourneymanager.datos.JugadorDAO;
+import tourneymanager.datos.RolDAO;
+import tourneymanager.datos.TorneoDAO;
+
 /**
  *
  * @author aleja
  */
 public class VentanaPrincipal extends javax.swing.JFrame {
-    
+
+    private final EquipoDAO equipoDAO = new EquipoDAO();
+    private final TorneoDAO torneoDAO = new TorneoDAO();
+    private final InscripcionDAO inscripcionDAO = new InscripcionDAO();
+    private final JugadorDAO jugadorDAO = new JugadorDAO();
+    private final JuegoDAO juegoDAO = new JuegoDAO();
+    private final RolDAO rolDAO = new RolDAO();
+    private final EstadisticasDAO estadisticasDAO = new EstadisticasDAO();
+
+    private EquiposTableModel modeloEquipos;
+    private TorneosTableModel modeloTorneos;
+    private InscripcionesTableModel modeloInscripciones;
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
 
     /**
