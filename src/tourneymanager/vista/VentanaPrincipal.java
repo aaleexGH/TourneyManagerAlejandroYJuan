@@ -271,9 +271,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         int equipos = equipoDAO.contar();
         int torneos = torneoDAO.contar();
         int inscripciones = inscripcionDAO.contar();
+        double premios = estadisticasDAO.premioTotal();
         lblEquipos.setText("  Equipos: " + equipos);
         lblTorneos.setText("  |  Torneos: " + torneos);
         lblInscripciones.setText("  |  Inscripciones: " + inscripciones);
+        lblPremios.setText("  |  Premios: " + String.format("%.2f €", premios));
     }
 
     /**
