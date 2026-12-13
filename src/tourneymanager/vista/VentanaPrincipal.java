@@ -389,6 +389,29 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         return "\"" + texto.replace("\"", "\"\"") + "\"";
     }
 
+    private void nuevo() {
+        int pestana = tabPrincipal.getSelectedIndex();
+        if (pestana == 0) {
+            DialogoEquipo dialogo = new DialogoEquipo(this, null);
+            dialogo.setVisible(true);
+            if (dialogo.isGuardado()) {
+                if (equipoDAO.insertar(dialogo.getEquipo()) == -1) {
+                    mostrarError("Ya existe un equipo con ese nombre.");
+                }
+                cargarDatos();
+            }
+        } else if (pestana == 1) {
+            DialogoTorneo dialogo = new DialogoTorneo(this, null);
+            dialogo.setVisible(true);
+            if (dialogo.isGuardado()) {
+                if (torneoDAO.insertar(dialogo.getTorneo()) == -1) {
+                    mostrarError("No se ha podido guardar el torneo.");
+                }
+                cargarDatos();
+            }
+        }
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -695,7 +718,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_mniSalirActionPerformed
 
     private void mniNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniNuevoActionPerformed
-        // TODO add your handling code here:
+        nuevo();
     }//GEN-LAST:event_mniNuevoActionPerformed
 
     private void mniEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniEditarActionPerformed
