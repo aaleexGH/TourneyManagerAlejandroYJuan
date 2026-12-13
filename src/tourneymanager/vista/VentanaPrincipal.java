@@ -11,6 +11,8 @@ import tourneymanager.datos.JuegoDAO;
 import tourneymanager.datos.JugadorDAO;
 import tourneymanager.datos.RolDAO;
 import tourneymanager.datos.TorneoDAO;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 /**
  *
@@ -37,6 +39,17 @@ public class VentanaPrincipal extends javax.swing.JFrame {
      */
     public VentanaPrincipal() {
         initComponents();
+        configurarTablas();
+        setLocationRelativeTo(null);
+    }
+
+    private void configurarTablas() {
+        modeloEquipos = new EquiposTableModel(new ArrayList<>());
+        tablaEquipos.setModel(modeloEquipos);
+        modeloTorneos = new TorneosTableModel(new ArrayList<>(), new HashMap<>());
+        tablaTorneos.setModel(modeloTorneos);
+        modeloInscripciones = new InscripcionesTableModel(new ArrayList<>(), new HashMap<>(), new HashMap<>());
+        tablaInscripciones.setModel(modeloInscripciones);
     }
 
     /**
