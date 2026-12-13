@@ -316,6 +316,24 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         lblTorneos = new javax.swing.JLabel();
         lblInscripciones = new javax.swing.JLabel();
         lblPremios = new javax.swing.JLabel();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        mnArchivo = new javax.swing.JMenu();
+        mniExportar = new javax.swing.JMenuItem();
+        jSeparator1 = new javax.swing.JPopupMenu.Separator();
+        mniSalir = new javax.swing.JMenuItem();
+        mnEdicion = new javax.swing.JMenu();
+        mniNuevo = new javax.swing.JMenuItem();
+        mniEditar = new javax.swing.JMenuItem();
+        mniEliminar = new javax.swing.JMenuItem();
+        jSeparator2 = new javax.swing.JPopupMenu.Separator();
+        mniCatalogos = new javax.swing.JMenuItem();
+        mnVer = new javax.swing.JMenu();
+        mniTemaClaro = new javax.swing.JMenuItem();
+        mniTemaOscuro = new javax.swing.JMenuItem();
+        jSeparator3 = new javax.swing.JPopupMenu.Separator();
+        mniClasificacion = new javax.swing.JMenuItem();
+        mnAyuda = new javax.swing.JMenu();
+        mniAcercaDe = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("TourneyManager — Aragón eSports Club");
@@ -464,6 +482,72 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         getContentPane().add(panelEstadisticas, java.awt.BorderLayout.SOUTH);
 
+        mnArchivo.setText("Archivo");
+
+        mniExportar.setText("Exportar CSV");
+        mniExportar.addActionListener(this::mniExportarActionPerformed);
+        mnArchivo.add(mniExportar);
+        mnArchivo.add(jSeparator1);
+
+        mniSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, 0));
+        mniSalir.setText("Salir");
+        mniSalir.addActionListener(this::mniSalirActionPerformed);
+        mnArchivo.add(mniSalir);
+
+        jMenuBar1.add(mnArchivo);
+
+        mnEdicion.setText("Edición");
+
+        mniNuevo.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, 0));
+        mniNuevo.setText("Nuevo");
+        mniNuevo.addActionListener(this::mniNuevoActionPerformed);
+        mnEdicion.add(mniNuevo);
+
+        mniEditar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, 0));
+        mniEditar.setText("Editar");
+        mniEditar.setToolTipText("");
+        mniEditar.addActionListener(this::mniEditarActionPerformed);
+        mnEdicion.add(mniEditar);
+
+        mniEliminar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_DELETE, 0));
+        mniEliminar.setText("Eliminar");
+        mniEliminar.addActionListener(this::mniEliminarActionPerformed);
+        mnEdicion.add(mniEliminar);
+        mnEdicion.add(jSeparator2);
+
+        mniCatalogos.setText("Catálogos");
+        mniCatalogos.addActionListener(this::mniCatalogosActionPerformed);
+        mnEdicion.add(mniCatalogos);
+
+        jMenuBar1.add(mnEdicion);
+
+        mnVer.setText("Ver");
+
+        mniTemaClaro.setText("Tema claro");
+        mniTemaClaro.addActionListener(this::mniTemaClaroActionPerformed);
+        mnVer.add(mniTemaClaro);
+
+        mniTemaOscuro.setText("Tema oscuro");
+        mniTemaOscuro.addActionListener(this::mniTemaOscuroActionPerformed);
+        mnVer.add(mniTemaOscuro);
+        mnVer.add(jSeparator3);
+
+        mniClasificacion.setText("Clasificación y ranking");
+        mniClasificacion.addActionListener(this::mniClasificacionActionPerformed);
+        mnVer.add(mniClasificacion);
+
+        jMenuBar1.add(mnVer);
+
+        mnAyuda.setText("Ayuda");
+
+        mniAcercaDe.setText("Acerca de");
+        mniAcercaDe.addActionListener(this::mniAcercaDeActionPerformed);
+        mnAyuda.add(mniAcercaDe);
+
+        jMenuBar1.add(mnAyuda);
+
+        setJMenuBar(jMenuBar1);
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -479,17 +563,75 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         quitarJugador();
     }//GEN-LAST:event_btnQuitarJugadorActionPerformed
 
+    private void mniExportarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniExportarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_mniExportarActionPerformed
+
+    private void mniSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniSalirActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_mniSalirActionPerformed
+
+    private void mniNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniNuevoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_mniNuevoActionPerformed
+
+    private void mniEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniEditarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_mniEditarActionPerformed
+
+    private void mniEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniEliminarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_mniEliminarActionPerformed
+
+    private void mniCatalogosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniCatalogosActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_mniCatalogosActionPerformed
+
+    private void mniTemaClaroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniTemaClaroActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_mniTemaClaroActionPerformed
+
+    private void mniTemaOscuroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniTemaOscuroActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_mniTemaOscuroActionPerformed
+
+    private void mniClasificacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniClasificacionActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_mniClasificacionActionPerformed
+
+    private void mniAcercaDeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniAcercaDeActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_mniAcercaDeActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAnyadirJugador;
     private javax.swing.JButton btnEditarJugador;
     private javax.swing.JButton btnQuitarJugador;
+    private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JPopupMenu.Separator jSeparator1;
+    private javax.swing.JPopupMenu.Separator jSeparator2;
+    private javax.swing.JPopupMenu.Separator jSeparator3;
     private javax.swing.JLabel lblBuscarEquipo;
     private javax.swing.JLabel lblBuscarTorneo;
     private javax.swing.JLabel lblEquipos;
     private javax.swing.JLabel lblInscripciones;
     private javax.swing.JLabel lblPremios;
     private javax.swing.JLabel lblTorneos;
+    private javax.swing.JMenu mnArchivo;
+    private javax.swing.JMenu mnAyuda;
+    private javax.swing.JMenu mnEdicion;
+    private javax.swing.JMenu mnVer;
+    private javax.swing.JMenuItem mniAcercaDe;
+    private javax.swing.JMenuItem mniCatalogos;
+    private javax.swing.JMenuItem mniClasificacion;
+    private javax.swing.JMenuItem mniEditar;
+    private javax.swing.JMenuItem mniEliminar;
+    private javax.swing.JMenuItem mniExportar;
+    private javax.swing.JMenuItem mniNuevo;
+    private javax.swing.JMenuItem mniSalir;
+    private javax.swing.JMenuItem mniTemaClaro;
+    private javax.swing.JMenuItem mniTemaOscuro;
     private javax.swing.JPanel panelBotonesJugadores;
     private javax.swing.JPanel panelBuscarEquipos;
     private javax.swing.JPanel panelBuscarTorneos;
