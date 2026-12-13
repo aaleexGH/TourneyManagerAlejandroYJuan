@@ -22,6 +22,7 @@ import javax.swing.JOptionPane;
 import tourneymanager.modelo.Rol;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import tourneymanager.modelo.Jugador;
 
 /**
  *
@@ -154,6 +155,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 cargarJugadores();
             }
         });
+        tablaJugadores.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent evento) {
+                if (evento.getClickCount() == 2) {
+                    editarJugador();
+                }
+            }
+        });
     }
 
     private void cargarJugadores() {
@@ -162,6 +171,51 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             modeloJugadores.setJugadores(new ArrayList<>(), nombresRoles());
         } else {
             modeloJugadores.setJugadores(jugadorDAO.listarPorEquipo(equipo.getId()), nombresRoles());
+        }
+    }
+
+    private void anyadirJugador() {
+        Equipo equipo = equipoSeleccionado();
+        if (equipo == null) {
+            return;
+        }
+        DialogoJugador dialogo = new DialogoJugador(this, null);
+        dialogo.setVisible(true);
+        if (dialogo.isGuardado()) {
+            Jugador jugador = dialogo.getJugador();
+            jugador.setEquipoId(equipo.getId());
+            if (jugadorDAO.insertar(jugador) == -1) {
+                mostrarError("No se puede añadir: el equipo ya tiene 7 jugadores o ese nick ya existe.");
+            }
+            cargarJugadores();
+        }
+    }
+
+    private void editarJugador() {
+        int fila = tablaJugadores.getSelectedRow();
+        if (fila < 0) {
+            return;
+        }
+        Jugador jugador = modeloJugadores.getJugador(fila);
+        DialogoJugador dialogo = new DialogoJugador(this, jugador);
+        dialogo.setVisible(true);
+        if (dialogo.isGuardado()) {
+            if (!jugadorDAO.actualizar(dialogo.getJugador())) {
+                mostrarError("Ese nick ya existe.");
+            }
+            cargarJugadores();
+        }
+    }
+
+    private void quitarJugador() {
+        int fila = tablaJugadores.getSelectedRow();
+        if (fila < 0) {
+            return;
+        }
+        Jugador jugador = modeloJugadores.getJugador(fila);
+        if (confirmar("¿Quitar a \"" + jugador.getNick() + "\" del equipo?")) {
+            jugadorDAO.eliminar(jugador.getId());
+            cargarJugadores();
         }
     }
 
@@ -220,6 +274,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         splitEquipos.setLeftComponent(scrollEquipos);
 
+        panelJugadores.setBorder(javax.swing.BorderFactory.createTitledBorder("Jugadores"));
         panelJugadores.setLayout(new java.awt.BorderLayout());
 
         tablaJugadores.setModel(new javax.swing.table.DefaultTableModel(
@@ -233,12 +288,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
+        tablaJugadores.setRowHeight(26);
         tablaJugadores.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         scrollJugadores.setViewportView(tablaJugadores);
 
         panelJugadores.add(scrollJugadores, java.awt.BorderLayout.CENTER);
 
-        btnAnyadirJugador.setText("Añadir");
+        btnAnyadirJugador.setText("Editar");
         btnAnyadirJugador.addActionListener(this::btnAnyadirJugadorActionPerformed);
         panelBotonesJugadores.add(btnAnyadirJugador);
 
@@ -306,15 +362,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnAnyadirJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnyadirJugadorActionPerformed
-        // TODO add your handling code here:
+        anyadirJugador();
     }//GEN-LAST:event_btnAnyadirJugadorActionPerformed
 
     private void btnEditarJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarJugadorActionPerformed
-        // TODO add your handling code here:
+        editarJugador();
     }//GEN-LAST:event_btnEditarJugadorActionPerformed
 
     private void btnQuitarJugadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarJugadorActionPerformed
-        // TODO add your handling code here:
+        quitarJugador();
     }//GEN-LAST:event_btnQuitarJugadorActionPerformed
 
 
