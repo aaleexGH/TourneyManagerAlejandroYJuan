@@ -52,6 +52,74 @@ public class InscripcionDAO {
         return null;
     }
 
+    public int insertar(Inscripcion inscripcion) {
+
+        String sql = "INSERT INTO inscripcion(equipo_id, torneo_id, posicion) VALUES(?,?,?)";
+        
+        try (Connection conexion = DatabaseManager.getConnection(); PreparedStatement sentencia = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            sentencia.setInt(1, inscripcion.getEquipoId());
+            sentencia.setInt(2, inscripcion.getTorneoId());
+            
+            if (inscripcion.getPosicion() == null) {
+                sentencia.setNull(3, Types.INTEGER);
+            } else {
+                sentencia.setInt(3, inscripcion.getPosicion());
+            }
+            sentencia.executeUpdate();
+            try (ResultSet claves = sentencia.getGeneratedKeys()) {
+                if (claves.next()) {
+                    inscripcion.setId(claves.getInt(1));  
+                    return inscripcion.getId();
+                }
+            }
+        } catch (SQLException error) {
+            System.err.println("Error: " + error.getMessage());
+        }
+        return -1;
+    }
+
+    public boolean actualizar(Inscripcion inscripcion) {
+
+        String sql = "UPDATE inscripcion SET equipo_id=?, torneo_id=?, posicion=? WHERE id=?";
+        try (Connection conexion = DatabaseManager.getConnection(); PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+            sentencia.setInt(1, inscripcion.getEquipoId());
+            sentencia.setInt(2, inscripcion.getTorneoId());
+            if (inscripcion.getPosicion() == null) {
+                sentencia.setNull(3, Types.INTEGER);
+            } else {
+                sentencia.setInt(3, inscripcion.getPosicion());
+            }
+            sentencia.setInt(4, inscripcion.getId());
+            return sentencia.executeUpdate() > 0;
+        } catch (SQLException error) {
+            System.err.println("Error: " + error.getMessage());
+        }
+        return false;
+    }
+
+    public boolean eliminar(int id) {
+        String sql = "DELETE FROM inscripcion WHERE id = ?";
+        try (Connection conexion = DatabaseManager.getConnection(); PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+            sentencia.setInt(1, id);
+            return sentencia.executeUpdate() > 0;
+        } catch (SQLException error) {
+            System.err.println("Error: " + error.getMessage());
+        }
+        return false;
+    }
+
+    public int contar() {
+        String sql = "SELECT COUNT(*) FROM inscripcion";
+        try (Connection conexion = DatabaseManager.getConnection(); Statement sentencia = conexion.createStatement(); ResultSet resultado = sentencia.executeQuery(sql)) {
+            if (resultado.next()) {
+                return resultado.getInt(1);
+            }
+        } catch (SQLException error) {
+            System.err.println("Error: " + error.getMessage());
+        }
+        return 0;
+    }
+
     private List<Inscripcion> listarPor(String sql, int valor) {
         List<Inscripcion> lista = new ArrayList<>();
         try (Connection conexion = DatabaseManager.getConnection(); PreparedStatement sentencia = conexion.prepareStatement(sql)) {
