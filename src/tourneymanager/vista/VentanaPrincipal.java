@@ -20,6 +20,8 @@ import java.util.Map;
 import tourneymanager.modelo.Inscripcion;
 import javax.swing.JOptionPane;
 import tourneymanager.modelo.Rol;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 /**
  *
@@ -48,6 +50,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     public VentanaPrincipal() {
         initComponents();
         configurarTablas();
+        configurarMaestroDetalle();
         cargarDatos();
         setLocationRelativeTo(null);
     }
@@ -71,6 +74,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     private void cargarEquipos() {
         modeloEquipos.setEquipos(equipoDAO.listar());
+        cargarJugadores();
     }
 
     private void cargarTorneos() {
@@ -141,6 +145,24 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             nombres.put(rol.getId(), rol.getNombre());
         }
         return nombres;
+    }
+
+    private void configurarMaestroDetalle() {
+        tablaEquipos.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseReleased(MouseEvent evento) {
+                cargarJugadores();
+            }
+        });
+    }
+
+    private void cargarJugadores() {
+        Equipo equipo = equipoSeleccionado();
+        if (equipo == null) {
+            modeloJugadores.setJugadores(new ArrayList<>(), nombresRoles());
+        } else {
+            modeloJugadores.setJugadores(jugadorDAO.listarPorEquipo(equipo.getId()), nombresRoles());
+        }
     }
 
     /**
