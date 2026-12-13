@@ -17,6 +17,8 @@ import tourneymanager.modelo.Equipo;
 import tourneymanager.modelo.Juego;
 import tourneymanager.modelo.Torneo;
 import java.util.Map;
+import tourneymanager.modelo.Inscripcion;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -93,6 +95,40 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             nombres.put(torneo.getId(), torneo.getNombre() + " (" + torneo.getFecha() + ")");
         }
         return nombres;
+    }
+
+    private Equipo equipoSeleccionado() {
+        int fila = tablaEquipos.getSelectedRow();
+        if (fila < 0) {
+            return null;
+        }
+        return modeloEquipos.getEquipo(fila);
+    }
+
+    private Torneo torneoSeleccionado() {
+        int fila = tablaTorneos.getSelectedRow();
+        if (fila < 0) {
+            return null;
+        }
+        return modeloTorneos.getTorneo(fila);
+    }
+
+    private Inscripcion inscripcionSeleccionada() {
+        int fila = tablaInscripciones.getSelectedRow();
+        if (fila < 0) {
+            return null;
+        }
+        return modeloInscripciones.getInscripcion(fila);
+    }
+
+    private void mostrarError(String mensaje) {
+        JOptionPane.showMessageDialog(this, mensaje, "Error", JOptionPane.ERROR_MESSAGE);
+    }
+
+    private boolean confirmar(String mensaje) {
+        int respuesta = JOptionPane.showConfirmDialog(this, mensaje, "Confirmar eliminación",
+                JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        return respuesta == JOptionPane.YES_OPTION;
     }
 
     /**
