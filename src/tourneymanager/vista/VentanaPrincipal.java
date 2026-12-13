@@ -13,6 +13,10 @@ import tourneymanager.datos.RolDAO;
 import tourneymanager.datos.TorneoDAO;
 import java.util.ArrayList;
 import java.util.HashMap;
+import tourneymanager.modelo.Equipo;
+import tourneymanager.modelo.Juego;
+import tourneymanager.modelo.Torneo;
+import java.util.Map;
 
 /**
  *
@@ -40,6 +44,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     public VentanaPrincipal() {
         initComponents();
         configurarTablas();
+        cargarDatos();
         setLocationRelativeTo(null);
     }
 
@@ -50,6 +55,44 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         tablaTorneos.setModel(modeloTorneos);
         modeloInscripciones = new InscripcionesTableModel(new ArrayList<>(), new HashMap<>(), new HashMap<>());
         tablaInscripciones.setModel(modeloInscripciones);
+    }
+
+    private void cargarDatos() {
+        cargarEquipos();
+        cargarTorneos();
+        modeloInscripciones.setInscripciones(inscripcionDAO.listar(), nombresEquipos(), nombresTorneos());
+    }
+
+    private void cargarEquipos() {
+        modeloEquipos.setEquipos(equipoDAO.listar());
+    }
+
+    private void cargarTorneos() {
+        modeloTorneos.setTorneos(torneoDAO.listar(), nombresJuegos());
+    }
+
+    private Map<Integer, String> nombresJuegos() {
+        Map<Integer, String> nombres = new HashMap<>();
+        for (Juego juego : juegoDAO.listar()) {
+            nombres.put(juego.getId(), juego.getNombre());
+        }
+        return nombres;
+    }
+
+    private Map<Integer, String> nombresEquipos() {
+        Map<Integer, String> nombres = new HashMap<>();
+        for (Equipo equipo : equipoDAO.listar()) {
+            nombres.put(equipo.getId(), equipo.getNombre());
+        }
+        return nombres;
+    }
+
+    private Map<Integer, String> nombresTorneos() {
+        Map<Integer, String> nombres = new HashMap<>();
+        for (Torneo torneo : torneoDAO.listar()) {
+            nombres.put(torneo.getId(), torneo.getNombre() + " (" + torneo.getFecha() + ")");
+        }
+        return nombres;
     }
 
     /**
