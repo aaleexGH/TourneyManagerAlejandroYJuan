@@ -9,6 +9,9 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.io.File;
+import modelo.Juego;
+import modelo.Rol;
+import java.util.List;
 
 /**
  *
@@ -87,9 +90,9 @@ public class DatabaseManager {
     }
 
     public static void inicializar() {
-       
+
         new File(ruta).getParentFile().mkdirs();
-        
+
         try (Connection conexion = getConnection(); Statement sentencia = conexion.createStatement()) {
             sentencia.execute(SQL_JUEGO);
             sentencia.execute(SQL_ROL);
@@ -99,6 +102,38 @@ public class DatabaseManager {
             sentencia.execute(SQL_JUGADOR);
         } catch (SQLException error) {
             System.err.println("Error: " + error.getMessage());
+        }
+        cargarDatosPrueba();
+    }
+
+    private static void cargarDatosPrueba() {
+        JuegoDAO juegoDAO = new JuegoDAO();
+        if (juegoDAO.contar() == 0) {
+            juegoDAO.insertar(new Juego("League of Legends"));
+            juegoDAO.insertar(new Juego("Valorant"));
+            juegoDAO.insertar(new Juego("Rocket League"));
+            juegoDAO.insertar(new Juego("EA Sports FC"));
+            juegoDAO.insertar(new Juego("Fortnite"));
+        }
+
+        RolDAO rolDAO = new RolDAO();
+        if (rolDAO.contar() == 0) {
+            rolDAO.insertar(new Rol("Capitán"));
+            rolDAO.insertar(new Rol("Titular"));
+            rolDAO.insertar(new Rol("Suplente"));
+            rolDAO.insertar(new Rol("Entrenador"));
+        }
+
+        EquipoDAO equipoDAO = new EquipoDAO();
+        TorneoDAO torneoDAO = new TorneoDAO();
+        if (equipoDAO.contar() > 0 || torneoDAO.contar() > 0) {
+            return;
+        }
+
+        List<Juego> juegos = juegoDAO.listar();
+        List<Rol> roles = rolDAO.listar();
+        if (juegos.size() < 5 || roles.size() < 4) {
+            return;
         }
     }
 }
