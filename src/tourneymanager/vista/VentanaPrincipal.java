@@ -299,6 +299,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         panelInscripciones = new javax.swing.JPanel();
         scrollInscripciones = new javax.swing.JScrollPane();
         tablaInscripciones = new javax.swing.JTable();
+        panelEstadisticas = new javax.swing.JPanel();
+        lblEquipos = new javax.swing.JLabel();
+        lblTorneos = new javax.swing.JLabel();
+        lblInscripciones = new javax.swing.JLabel();
+        lblPremios = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("TourneyManager — Aragón eSports Club");
@@ -431,6 +436,22 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         getContentPane().add(tabPrincipal, java.awt.BorderLayout.CENTER);
 
+        panelEstadisticas.setAlignmentX(0.0F);
+
+        lblEquipos.setText("Equipos: 0");
+        panelEstadisticas.add(lblEquipos);
+
+        lblTorneos.setText("|  Torneos: 0");
+        panelEstadisticas.add(lblTorneos);
+
+        lblInscripciones.setText("|  Inscripciones: 0");
+        panelEstadisticas.add(lblInscripciones);
+
+        lblPremios.setText("|  Premios: 0 €");
+        panelEstadisticas.add(lblPremios);
+
+        getContentPane().add(panelEstadisticas, java.awt.BorderLayout.SOUTH);
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -453,10 +474,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton btnQuitarJugador;
     private javax.swing.JLabel lblBuscarEquipo;
     private javax.swing.JLabel lblBuscarTorneo;
+    private javax.swing.JLabel lblEquipos;
+    private javax.swing.JLabel lblInscripciones;
+    private javax.swing.JLabel lblPremios;
+    private javax.swing.JLabel lblTorneos;
     private javax.swing.JPanel panelBotonesJugadores;
     private javax.swing.JPanel panelBuscarEquipos;
     private javax.swing.JPanel panelBuscarTorneos;
     private javax.swing.JPanel panelEquipos;
+    private javax.swing.JPanel panelEstadisticas;
     private javax.swing.JPanel panelInscripciones;
     private javax.swing.JPanel panelJugadores;
     private javax.swing.JPanel panelTorneos;

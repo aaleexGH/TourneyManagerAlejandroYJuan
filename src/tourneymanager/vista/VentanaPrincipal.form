@@ -292,5 +292,39 @@
         </Container>
       </SubComponents>
     </Container>
+    <Container class="javax.swing.JPanel" name="panelEstadisticas">
+      <Properties>
+        <Property name="alignmentX" type="float" value="0.0"/>
+      </Properties>
+      <Constraints>
+        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+          <BorderConstraints direction="South"/>
+        </Constraint>
+      </Constraints>
+
+      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JLabel" name="lblEquipos">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Equipos: 0"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="lblTorneos">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="|  Torneos: 0"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="lblInscripciones">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="|  Inscripciones: 0"/>
+          </Properties>
+        </Component>
+        <Component class="javax.swing.JLabel" name="lblPremios">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="|  Premios: 0 &#x20ac;"/>
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
   </SubComponents>
 </Form>
