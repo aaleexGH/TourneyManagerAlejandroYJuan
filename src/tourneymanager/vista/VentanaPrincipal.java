@@ -599,7 +599,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_mniExportarActionPerformed
 
     private void mniSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniSalirActionPerformed
-        // TODO add your handling code here:
+        System.exit(0);
     }//GEN-LAST:event_mniSalirActionPerformed
 
     private void mniNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniNuevoActionPerformed
@@ -631,7 +631,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_mniClasificacionActionPerformed
 
     private void mniAcercaDeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniAcercaDeActionPerformed
-        // TODO add your handling code here:
+        JOptionPane.showMessageDialog(this,
+                "TourneyManager 1.0\n"
+                + "Gestor de torneos de eSports del Aragón eSports Club\n\n"
+                + "Autores: Juan y Alejandro\n"
+                + "2.º DAM · Desarrollo de Interfaces · Izquierdo FP",
+                "Acerca de", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_mniAcercaDeActionPerformed
 
 
