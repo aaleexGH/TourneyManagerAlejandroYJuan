@@ -26,6 +26,10 @@ import tourneymanager.modelo.Jugador;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.JTable;
+import java.io.File;
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import javax.swing.table.TableModel;
 
 /**
  *
@@ -331,6 +335,32 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         tablaInscripciones.addMouseListener(seleccionarFila);
     }
 
+    private void exportarCSV() {
+        int pestana = tabPrincipal.getSelectedIndex();
+        if (pestana == 0) {
+            exportar(modeloEquipos, "equipos");
+        } else if (pestana == 1) {
+            exportar(modeloTorneos, "torneos");
+        } else {
+            exportar(modeloInscripciones, "inscripciones");
+        }
+    }
+
+    private void exportar(TableModel modelo, String nombre) {
+        JFileChooser selector = new JFileChooser();
+        selector.setDialogTitle("Exportar " + nombre + " a CSV");
+        selector.setFileFilter(new FileNameExtensionFilter("Archivos CSV (*.csv)", "csv"));
+        selector.setSelectedFile(new File(nombre + ".csv"));
+        if (selector.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+            return;
+        }
+
+        File archivo = selector.getSelectedFile();
+        if (!archivo.getName().toLowerCase().endsWith(".csv")) {
+            archivo = new File(archivo.getAbsolutePath() + ".csv");
+        }
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -629,7 +659,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_btnQuitarJugadorActionPerformed
 
     private void mniExportarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniExportarActionPerformed
-        // TODO add your handling code here:
+        exportarCSV();
     }//GEN-LAST:event_mniExportarActionPerformed
 
     private void mniSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniSalirActionPerformed
