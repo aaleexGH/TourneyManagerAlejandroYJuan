@@ -30,6 +30,8 @@ import java.io.File;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.table.TableModel;
+import java.io.IOException;
+import java.io.PrintWriter;
 
 /**
  *
@@ -359,6 +361,23 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         if (!archivo.getName().toLowerCase().endsWith(".csv")) {
             archivo = new File(archivo.getAbsolutePath() + ".csv");
         }
+        try (PrintWriter escritor = new PrintWriter(archivo, "UTF-8")) {
+            for (int columna = 0; columna < modelo.getColumnCount(); columna++) {
+                if (columna > 0) {
+                    escritor.print(";");
+                }
+                escritor.print(campo(modelo.getColumnName(columna)));
+            }
+            escritor.println();
+            JOptionPane.showMessageDialog(this, "Exportado a:\n" + archivo.getAbsolutePath());
+        } catch (IOException error) {
+            mostrarError("No se ha podido exportar el archivo.");
+        }
+    }
+
+    private String campo(Object valor) {
+        String texto = valor == null ? "" : valor.toString();
+        return "\"" + texto.replace("\"", "\"\"") + "\"";
     }
 
     /**
