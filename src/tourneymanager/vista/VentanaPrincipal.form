@@ -22,7 +22,7 @@
             <MenuItem class="javax.swing.JMenuItem" name="mniSalir">
               <Properties>
                 <Property name="accelerator" type="javax.swing.KeyStroke" editor="org.netbeans.modules.form.editors.KeyStrokeEditor">
-                  <KeyStroke key="Q"/>
+                  <KeyStroke key="Ctrl+Q"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Salir"/>
               </Properties>
@@ -40,7 +40,7 @@
             <MenuItem class="javax.swing.JMenuItem" name="mniNuevo">
               <Properties>
                 <Property name="accelerator" type="javax.swing.KeyStroke" editor="org.netbeans.modules.form.editors.KeyStrokeEditor">
-                  <KeyStroke key="N"/>
+                  <KeyStroke key="Ctrl+N"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Nuevo"/>
               </Properties>
@@ -51,10 +51,9 @@
             <MenuItem class="javax.swing.JMenuItem" name="mniEditar">
               <Properties>
                 <Property name="accelerator" type="javax.swing.KeyStroke" editor="org.netbeans.modules.form.editors.KeyStrokeEditor">
-                  <KeyStroke key="E"/>
+                  <KeyStroke key="Ctrl+E"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Editar"/>
-                <Property name="toolTipText" type="java.lang.String" value=""/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="mniEditarActionPerformed"/>
@@ -272,7 +271,7 @@
                       <SubComponents>
                         <Component class="javax.swing.JButton" name="btnAnyadirJugador">
                           <Properties>
-                            <Property name="text" type="java.lang.String" value="Editar"/>
+                            <Property name="text" type="java.lang.String" value="A&#xf1;adir"/>
                           </Properties>
                           <Events>
                             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnAnyadirJugadorActionPerformed"/>
@@ -280,7 +279,7 @@
                         </Component>
                         <Component class="javax.swing.JButton" name="btnEditarJugador">
                           <Properties>
-                            <Property name="text" type="java.lang.String" value="A&#xf1;adir"/>
+                            <Property name="text" type="java.lang.String" value="Editar"/>
                           </Properties>
                           <Events>
                             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnEditarJugadorActionPerformed"/>
@@ -427,16 +426,15 @@
       </SubComponents>
     </Container>
     <Container class="javax.swing.JPanel" name="panelEstadisticas">
-      <Properties>
-        <Property name="alignmentX" type="float" value="0.0"/>
-      </Properties>
       <Constraints>
         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
           <BorderConstraints direction="South"/>
         </Constraint>
       </Constraints>
 
-      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout"/>
+      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout">
+        <Property name="alignment" type="int" value="0"/>
+      </Layout>
       <SubComponents>
         <Component class="javax.swing.JLabel" name="lblEquipos">
           <Properties>

@@ -382,11 +382,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         panelJugadores.add(scrollJugadores, java.awt.BorderLayout.CENTER);
 
-        btnAnyadirJugador.setText("Editar");
+        btnAnyadirJugador.setText("Añadir");
         btnAnyadirJugador.addActionListener(this::btnAnyadirJugadorActionPerformed);
         panelBotonesJugadores.add(btnAnyadirJugador);
 
-        btnEditarJugador.setText("Añadir");
+        btnEditarJugador.setText("Editar");
         btnEditarJugador.addActionListener(this::btnEditarJugadorActionPerformed);
         panelBotonesJugadores.add(btnEditarJugador);
 
@@ -466,7 +466,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         getContentPane().add(tabPrincipal, java.awt.BorderLayout.CENTER);
 
-        panelEstadisticas.setAlignmentX(0.0F);
+        panelEstadisticas.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
         lblEquipos.setText("Equipos: 0");
         panelEstadisticas.add(lblEquipos);
@@ -489,7 +489,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         mnArchivo.add(mniExportar);
         mnArchivo.add(jSeparator1);
 
-        mniSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, 0));
+        mniSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniSalir.setText("Salir");
         mniSalir.addActionListener(this::mniSalirActionPerformed);
         mnArchivo.add(mniSalir);
@@ -498,14 +498,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         mnEdicion.setText("Edición");
 
-        mniNuevo.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, 0));
+        mniNuevo.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniNuevo.setText("Nuevo");
         mniNuevo.addActionListener(this::mniNuevoActionPerformed);
         mnEdicion.add(mniNuevo);
 
-        mniEditar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, 0));
+        mniEditar.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         mniEditar.setText("Editar");
-        mniEditar.setToolTipText("");
         mniEditar.addActionListener(this::mniEditarActionPerformed);
         mnEdicion.add(mniEditar);
 
