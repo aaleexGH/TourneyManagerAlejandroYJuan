@@ -16,7 +16,63 @@ import java.sql.Statement;
 public class DatabaseManager {
 
     private static String ruta = System.getProperty("user.home") + "/.tourneymanager/tourneymanager.db";
+    
+    private static final String SQL_JUEGO = """
+            CREATE TABLE IF NOT EXISTS juego (
+              id      INTEGER PRIMARY KEY AUTOINCREMENT,
+              nombre  TEXT    NOT NULL UNIQUE
+            );
+            """;
 
+    private static final String SQL_ROL = """
+            CREATE TABLE IF NOT EXISTS rol (
+              id      INTEGER PRIMARY KEY AUTOINCREMENT,
+              nombre  TEXT    NOT NULL UNIQUE
+            );
+            """;
+
+    private static final String SQL_EQUIPO = """
+            CREATE TABLE IF NOT EXISTS equipo (
+              id         INTEGER PRIMARY KEY AUTOINCREMENT,
+              nombre     TEXT    NOT NULL UNIQUE,
+              ciudad     TEXT    NOT NULL,
+              fundacion  INTEGER NOT NULL CHECK (fundacion BETWEEN 1990 AND 2100),
+              logo       TEXT
+            );
+            """;
+
+    private static final String SQL_TORNEO = """
+            CREATE TABLE IF NOT EXISTS torneo (
+              id        INTEGER PRIMARY KEY AUTOINCREMENT,
+              nombre    TEXT    NOT NULL,
+              juego_id  INTEGER NOT NULL REFERENCES juego(id) ON DELETE RESTRICT,
+              fecha     TEXT    NOT NULL,                       -- AAAA-MM-DD
+              premio    REAL    NOT NULL CHECK (premio >= 0),
+              online    INTEGER NOT NULL DEFAULT 0 CHECK (online IN (0,1))
+            );
+            """;
+
+    private static final String SQL_INSCRIPCION = """
+            CREATE TABLE IF NOT EXISTS inscripcion (
+              id         INTEGER PRIMARY KEY AUTOINCREMENT,
+              equipo_id  INTEGER NOT NULL REFERENCES equipo(id) ON DELETE CASCADE,
+              torneo_id  INTEGER NOT NULL REFERENCES torneo(id) ON DELETE CASCADE,
+              posicion   INTEGER CHECK (posicion IS NULL OR posicion >= 1),   -- NULL = aún no se ha jugado
+              UNIQUE (equipo_id, torneo_id)
+            );
+            """;
+
+    private static final String SQL_JUGADOR = """
+            CREATE TABLE IF NOT EXISTS jugador (
+              id         INTEGER PRIMARY KEY AUTOINCREMENT,
+              equipo_id  INTEGER NOT NULL REFERENCES equipo(id) ON DELETE CASCADE,
+              rol_id     INTEGER NOT NULL REFERENCES rol(id) ON DELETE RESTRICT,
+              nick       TEXT    NOT NULL UNIQUE,
+              nombre     TEXT    NOT NULL,
+              edad       INTEGER NOT NULL CHECK (edad BETWEEN 14 AND 60)
+            );
+            """;
+    
     public static void setRutaBD(String ruta) {
         DatabaseManager.ruta = ruta;
     }
@@ -28,4 +84,5 @@ public class DatabaseManager {
         }
         return conexion;
     }
+    
 }
