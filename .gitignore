@@ -1,0 +1,7 @@
+*.db
+build/
+dist/
+nbproject/private/
+paquete/
+salida/
+instalador/
