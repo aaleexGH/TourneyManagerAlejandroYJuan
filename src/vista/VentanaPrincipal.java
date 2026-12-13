@@ -28,18 +28,92 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        tabPrincipal = new javax.swing.JTabbedPane();
+        panelEquipos = new javax.swing.JPanel();
+        splitEquipos = new javax.swing.JSplitPane();
+        scrollEquipos = new javax.swing.JScrollPane();
+        tablaEquipos = new javax.swing.JTable();
+        panelTorneos = new javax.swing.JPanel();
+        scrollTorneos = new javax.swing.JScrollPane();
+        tablaTorneos = new javax.swing.JTable();
+        panelInscripciones = new javax.swing.JPanel();
+        scrollInscripciones = new javax.swing.JScrollPane();
+        tablaInscripciones = new javax.swing.JTable();
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("TourneyManager — Aragón eSports Club");
+        setMinimumSize(new java.awt.Dimension(1000, 650));
+
+        panelEquipos.setLayout(new java.awt.BorderLayout());
+
+        splitEquipos.setDividerLocation(280);
+        splitEquipos.setOrientation(javax.swing.JSplitPane.VERTICAL_SPLIT);
+        splitEquipos.setResizeWeight(0.6);
+
+        tablaEquipos.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        tablaEquipos.setRowHeight(26);
+        tablaEquipos.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        scrollEquipos.setViewportView(tablaEquipos);
+
+        splitEquipos.setLeftComponent(scrollEquipos);
+
+        panelEquipos.add(splitEquipos, java.awt.BorderLayout.CENTER);
+
+        tabPrincipal.addTab("Equipos", panelEquipos);
+
+        panelTorneos.setLayout(new java.awt.BorderLayout());
+
+        tablaTorneos.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        tablaTorneos.setRowHeight(26);
+        tablaTorneos.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        scrollTorneos.setViewportView(tablaTorneos);
+
+        panelTorneos.add(scrollTorneos, java.awt.BorderLayout.CENTER);
+
+        tabPrincipal.addTab("Torneos", panelTorneos);
+
+        panelInscripciones.setLayout(new java.awt.BorderLayout());
+
+        tablaInscripciones.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        tablaInscripciones.setRowHeight(26);
+        tablaInscripciones.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        scrollInscripciones.setViewportView(tablaInscripciones);
+
+        panelInscripciones.add(scrollInscripciones, java.awt.BorderLayout.CENTER);
+
+        tabPrincipal.addTab("Inscripciones", panelInscripciones);
+
+        getContentPane().add(tabPrincipal, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -70,5 +144,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel panelEquipos;
+    private javax.swing.JPanel panelInscripciones;
+    private javax.swing.JPanel panelTorneos;
+    private javax.swing.JScrollPane scrollEquipos;
+    private javax.swing.JScrollPane scrollInscripciones;
+    private javax.swing.JScrollPane scrollTorneos;
+    private javax.swing.JSplitPane splitEquipos;
+    private javax.swing.JTabbedPane tabPrincipal;
+    private javax.swing.JTable tablaEquipos;
+    private javax.swing.JTable tablaInscripciones;
+    private javax.swing.JTable tablaTorneos;
     // End of variables declaration//GEN-END:variables
 }
