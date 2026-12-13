@@ -319,6 +319,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        popupTabla = new javax.swing.JPopupMenu();
+        popEditar = new javax.swing.JMenuItem();
+        jSeparator4 = new javax.swing.JPopupMenu.Separator();
+        popEliminar = new javax.swing.JMenuItem();
         tabPrincipal = new javax.swing.JTabbedPane();
         panelEquipos = new javax.swing.JPanel();
         splitEquipos = new javax.swing.JSplitPane();
@@ -366,6 +370,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         mniClasificacion = new javax.swing.JMenuItem();
         mnAyuda = new javax.swing.JMenu();
         mniAcercaDe = new javax.swing.JMenuItem();
+
+        popEditar.setText("Editar");
+        popEditar.addActionListener(this::popEditarActionPerformed);
+        popupTabla.add(popEditar);
+        popupTabla.add(jSeparator4);
+
+        popEliminar.setText("Eliminar");
+        popEliminar.addActionListener(this::popEliminarActionPerformed);
+        popupTabla.add(popEliminar);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("TourneyManager — Aragón eSports Club");
@@ -639,6 +652,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 "Acerca de", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_mniAcercaDeActionPerformed
 
+    private void popEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_popEditarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_popEditarActionPerformed
+
+    private void popEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_popEliminarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_popEliminarActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAnyadirJugador;
@@ -648,6 +669,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPopupMenu.Separator jSeparator1;
     private javax.swing.JPopupMenu.Separator jSeparator2;
     private javax.swing.JPopupMenu.Separator jSeparator3;
+    private javax.swing.JPopupMenu.Separator jSeparator4;
     private javax.swing.JLabel lblBuscarEquipo;
     private javax.swing.JLabel lblBuscarTorneo;
     private javax.swing.JLabel lblEquipos;
@@ -676,6 +698,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel panelInscripciones;
     private javax.swing.JPanel panelJugadores;
     private javax.swing.JPanel panelTorneos;
+    private javax.swing.JMenuItem popEditar;
+    private javax.swing.JMenuItem popEliminar;
+    private javax.swing.JPopupMenu popupTabla;
     private javax.swing.JScrollPane scrollEquipos;
     private javax.swing.JScrollPane scrollInscripciones;
     private javax.swing.JScrollPane scrollJugadores;
