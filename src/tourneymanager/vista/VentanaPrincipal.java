@@ -278,6 +278,38 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         lblPremios.setText("  |  Premios: " + String.format("%.2f €", premios));
     }
 
+    private void eliminarSeleccionado() {
+        int pestana = tabPrincipal.getSelectedIndex();
+        if (pestana == 0) {
+            Equipo equipo = equipoSeleccionado();
+            if (equipo == null) {
+                return;
+            }
+            if (confirmar("¿Eliminar \"" + equipo.getNombre() + "\"?\nTambién se borrarán sus jugadores y sus inscripciones.")) {
+                equipoDAO.eliminar(equipo.getId());
+                cargarDatos();
+            }
+        } else if (pestana == 1) {
+            Torneo torneo = torneoSeleccionado();
+            if (torneo == null) {
+                return;
+            }
+            if (confirmar("¿Eliminar \"" + torneo.getNombre() + "\"?\nTambién se borrarán sus inscripciones.")) {
+                torneoDAO.eliminar(torneo.getId());
+                cargarDatos();
+            }
+        } else {
+            Inscripcion inscripcion = inscripcionSeleccionada();
+            if (inscripcion == null) {
+                return;
+            }
+            if (confirmar("¿Eliminar la inscripción seleccionada?")) {
+                inscripcionDAO.eliminar(inscripcion.getId());
+                cargarDatos();
+            }
+        }
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -579,7 +611,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_mniEditarActionPerformed
 
     private void mniEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniEliminarActionPerformed
-        // TODO add your handling code here:
+        eliminarSeleccionado();
     }//GEN-LAST:event_mniEliminarActionPerformed
 
     private void mniCatalogosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniCatalogosActionPerformed
