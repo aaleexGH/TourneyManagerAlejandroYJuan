@@ -809,11 +809,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_mniCatalogosActionPerformed
 
     private void mniTemaClaroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniTemaClaroActionPerformed
-        // TODO add your handling code here:
+        JOptionPane.showMessageDialog(this,
+                "El tema se aplica al arrancar, antes de crear la ventana (Main).\n"
+                + "Esta versión usa el tema oscuro de FlatLaf.",
+                "Tema", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_mniTemaClaroActionPerformed
 
     private void mniTemaOscuroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniTemaOscuroActionPerformed
-        // TODO add your handling code here:
+        JOptionPane.showMessageDialog(this,
+                "La aplicación ya usa el tema oscuro de FlatLaf.",
+                "Tema", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_mniTemaOscuroActionPerformed
 
     private void mniClasificacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniClasificacionActionPerformed
@@ -833,7 +838,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_mniAcercaDeActionPerformed
 
     private void popEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_popEditarActionPerformed
-        // TODO add your handling code here:
+        editarSeleccionado();
     }//GEN-LAST:event_popEditarActionPerformed
 
     private void popEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_popEliminarActionPerformed

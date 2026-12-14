@@ -2,6 +2,9 @@
 
 ## 1. Temática y autores
 
+TourneyManager es el intuitivo y facil de usar gestor de torneos de eSports del grupo Aragón eSports Club, en el se pueden gestionar
+los diferentes jugadores, equipos, torneos activos y las diferentes inscripciones. 
+
 | Autor | Usuario de GitHub |
 |---|---|
 | Alejandro | [aaleexGH](https://github.com/aaleexGH) |
@@ -42,7 +45,15 @@ Clasificación de un torneo y ranking global:
 
 ![Clasificación y ranking](capturas/app-clasificacion.png)
 
-## 3. Instalación paso a paso
+## 3. Requisitos del sistema
+
+| | Con el instalador | Con el JAR |
+|---|---|---|
+| Sistema | Windows 10 u 11 de 64 bits | Windows, Linux o macOS |
+| Java | No hace falta: lo lleva dentro | Java 21 o superior |
+| Espacio | (miradlo en Configuración → Aplicaciones) | Unos 13 MB |
+
+## 4. Instalación paso a paso
 
 ### Con el instalador
 
@@ -83,7 +94,7 @@ Clasificación de un torneo y ranking global:
 
    ![Aplicación con el JAR](capturas/jarFuncionando.png)
 
-   ## 5. Uso rápido
+## 5. Uso rápido
 
 - **Pestañas:** Equipos, Torneos e Inscripciones.
 - **Buscar:** escribir en el campo de arriba de Equipos o Torneos; la tabla se filtra al escribir.
@@ -93,3 +104,29 @@ Clasificación de un torneo y ranking global:
 - **Clasificación y ranking:** Ver → Clasificación y ranking.
 - **Exportar:** Archivo → Exportar CSV guarda la pestaña que está abierta.
 - **Salir:** Ctrl+Q.
+
+## 6. Configuración y administración
+
+**Dónde está la base de datos:** `%USERPROFILE%\.tourneymanager\tourneymanager.db`. Para abrir la carpeta, escribir `%USERPROFILE%\.tourneymanager` en la barra del Explorador.
+
+**Copia de seguridad:** con la aplicación cerrada, copiar `tourneymanager.db` a otra carpeta.
+
+**Restaurar:** con la aplicación cerrada, volver a poner la copia en `%USERPROFILE%\.tourneymanager`, sustituyendo la que hay.
+
+**Empezar de cero:** con la aplicación cerrada, borrar la carpeta `.tourneymanager`. Al abrir la aplicación se crea otra vez, con los datos de prueba.
+
+**Desinstalar:** Configuración → Aplicaciones → Aplicaciones instaladas → TourneyManager → ⋯ → Desinstalar.
+
+**Qué pasa con la base de datos al desinstalar:** (escribid lo que vio Alejandro: si la carpeta se quedó o no)
+
+![Base de datos después de desinstalar](capturas/muestraBD.png)
+
+## 7. Métodos de empaquetado
+
+| Método | Qué es | Ventajas | Inconvenientes | Cuándo conviene |
+|---|---|---|---|---|
+| JAR normal | | | | |
+| JAR con dependencias | | | | |
+| Imagen de aplicación (jpackage app-image) | | | | |
+| Instalador nativo (Inno Setup) | | | | |
+
