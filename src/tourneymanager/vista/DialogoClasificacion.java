@@ -5,12 +5,14 @@
 package tourneymanager.vista;
 
 import tourneymanager.datos.EquipoDAO;
+import tourneymanager.datos.EstadisticasDAO;
 import tourneymanager.datos.InscripcionDAO;
 import tourneymanager.datos.TorneoDAO;
 import tourneymanager.modelo.Equipo;
 import tourneymanager.modelo.Inscripcion;
 import tourneymanager.modelo.Torneo;
 import java.awt.*;
+import java.util.Map;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 
@@ -22,15 +24,18 @@ public class DialogoClasificacion extends JDialog {
 
     private JComboBox<Torneo> cmbTorneo;
     private DefaultTableModel modeloClasificacion;
+    private DefaultTableModel modeloRanking;
 
     private final InscripcionDAO inscripcionDAO = new InscripcionDAO();
     private final EquipoDAO equipoDAO = new EquipoDAO();
+    private final EstadisticasDAO estadisticasDAO = new EstadisticasDAO();
 
     public DialogoClasificacion(Frame parent, int torneoInicial) {
         super(parent, true);
         setTitle("Clasificación y ranking");
         initUI(torneoInicial);
         cargarClasificacion();
+        cargarRanking();
         setLocationRelativeTo(parent);
     }
 
@@ -54,9 +59,16 @@ public class DialogoClasificacion extends JDialog {
         JPanel panelClasificacion = new JPanel(new BorderLayout());
         panelClasificacion.add(panelTorneo, BorderLayout.NORTH);
         panelClasificacion.add(new JScrollPane(tablaClasificacion), BorderLayout.CENTER);
+        modeloRanking = new DefaultTableModel(new Object[]{"Puesto", "Equipo", "Puntos"}, 0);
+        JTable tablaRanking = new JTable(modeloRanking);
+
+        JPanel panelRanking = new JPanel(new BorderLayout());
+        panelRanking.add(new JLabel("  Puntos: 1.º = 10 · 2.º = 6 · 3.º = 4 · resto con posición = 1"), BorderLayout.NORTH);
+        panelRanking.add(new JScrollPane(tablaRanking), BorderLayout.CENTER);
 
         JTabbedPane pestanas = new JTabbedPane();
         pestanas.addTab("Clasificación del torneo", panelClasificacion);
+        pestanas.addTab("Ranking global", panelRanking);
 
         JButton btnCerrar = new JButton("Cerrar");
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.RIGHT));
@@ -81,6 +93,16 @@ public class DialogoClasificacion extends JDialog {
             } else {
                 modeloClasificacion.addRow(new Object[]{inscripcion.getPosicion(), equipo.getNombre(), puntos(inscripcion.getPosicion())});
             }
+        }
+    }
+
+    private void cargarRanking() {
+        modeloRanking.setRowCount(0);
+        Map<String, Integer> ranking = estadisticasDAO.ranking();
+        int puesto = 1;
+        for (String equipo : ranking.keySet()) {
+            modeloRanking.addRow(new Object[]{puesto, equipo, ranking.get(equipo)});
+            puesto++;
         }
     }
 
