@@ -76,6 +76,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         tablaInscripciones.setModel(modeloInscripciones);
         modeloJugadores = new JugadoresTableModel(new ArrayList<>(), new HashMap<>());
         tablaJugadores.setModel(modeloJugadores);
+        FechaColorRenderer rendererFechas = new FechaColorRenderer();
+        for (int columna = 0; columna < tablaTorneos.getColumnCount(); columna++) {
+            tablaTorneos.getColumnModel().getColumn(columna).setCellRenderer(rendererFechas);
+        }
+        MedallaColorRenderer rendererMedallas = new MedallaColorRenderer(InscripcionesTableModel.COLUMNA_POSICION);
+        for (int columna = 0; columna < tablaInscripciones.getColumnCount(); columna++) {
+            tablaInscripciones.getColumnModel().getColumn(columna).setCellRenderer(rendererMedallas);
+        }
         MouseAdapter dobleClic = new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent evento) {
