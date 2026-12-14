@@ -51,6 +51,7 @@ public class DialogoClasificacion extends JDialog {
 
         modeloClasificacion = new DefaultTableModel(new Object[]{"Posición", "Equipo", "Puntos"}, 0);
         JTable tablaClasificacion = new JTable(modeloClasificacion);
+        aplicarMedallas(tablaClasificacion);
 
         JPanel panelTorneo = new JPanel(new FlowLayout(FlowLayout.LEFT));
         panelTorneo.add(new JLabel("Torneo:"));
@@ -61,6 +62,7 @@ public class DialogoClasificacion extends JDialog {
         panelClasificacion.add(new JScrollPane(tablaClasificacion), BorderLayout.CENTER);
         modeloRanking = new DefaultTableModel(new Object[]{"Puesto", "Equipo", "Puntos"}, 0);
         JTable tablaRanking = new JTable(modeloRanking);
+        aplicarMedallas(tablaRanking);
 
         JPanel panelRanking = new JPanel(new BorderLayout());
         panelRanking.add(new JLabel("  Puntos: 1.º = 10 · 2.º = 6 · 3.º = 4 · resto con posición = 1"), BorderLayout.NORTH);
@@ -78,6 +80,13 @@ public class DialogoClasificacion extends JDialog {
         add(pestanas, BorderLayout.CENTER);
         add(panelBotones, BorderLayout.SOUTH);
         setSize(600, 450);
+    }
+
+    private void aplicarMedallas(JTable tabla) {
+        MedallaColorRenderer renderer = new MedallaColorRenderer(0);
+        for (int columna = 0; columna < tabla.getColumnCount(); columna++) {
+            tabla.getColumnModel().getColumn(columna).setCellRenderer(renderer);
+        }
     }
 
     private void cargarClasificacion() {
