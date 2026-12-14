@@ -107,7 +107,7 @@ public class DialogoTorneo extends JDialog {
         } catch (NumberFormatException error) {
             mostrarError("El premio tiene que ser un número.");
             return;
-        }
+        } 
         if (premio < 0) {
             mostrarError("El premio no puede ser negativo.");
             return;

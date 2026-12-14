@@ -795,7 +795,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_mniEliminarActionPerformed
 
     private void mniCatalogosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniCatalogosActionPerformed
-        // TODO add your handling code here:
+        DialogoCatalogos dialogo = new DialogoCatalogos(this);
+        dialogo.setVisible(true);
+        cargarDatos();
     }//GEN-LAST:event_mniCatalogosActionPerformed
 
     private void mniTemaClaroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniTemaClaroActionPerformed
