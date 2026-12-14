@@ -4,10 +4,96 @@
  */
 package tourneymanager.vista;
 
+import tourneymanager.datos.EquipoDAO;
+import tourneymanager.datos.InscripcionDAO;
+import tourneymanager.datos.TorneoDAO;
+import tourneymanager.modelo.Equipo;
+import tourneymanager.modelo.Inscripcion;
+import tourneymanager.modelo.Torneo;
+import java.awt.*;
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Alejandro y Juan
  */
-public class DialogoClasificacion {
-    
+public class DialogoClasificacion extends JDialog {
+
+    private JComboBox<Torneo> cmbTorneo;
+    private DefaultTableModel modeloClasificacion;
+
+    private final InscripcionDAO inscripcionDAO = new InscripcionDAO();
+    private final EquipoDAO equipoDAO = new EquipoDAO();
+
+    public DialogoClasificacion(Frame parent, int torneoInicial) {
+        super(parent, true);
+        setTitle("Clasificación y ranking");
+        initUI(torneoInicial);
+        cargarClasificacion();
+        setLocationRelativeTo(parent);
+    }
+
+    private void initUI(int torneoInicial) {
+        cmbTorneo = new JComboBox<>();
+        for (Torneo torneo : new TorneoDAO().listar()) {
+            cmbTorneo.addItem(torneo);
+            if (torneo.getId() == torneoInicial) {
+                cmbTorneo.setSelectedItem(torneo);
+            }
+        }
+        cmbTorneo.addActionListener(evento -> cargarClasificacion());
+
+        modeloClasificacion = new DefaultTableModel(new Object[]{"Posición", "Equipo", "Puntos"}, 0);
+        JTable tablaClasificacion = new JTable(modeloClasificacion);
+
+        JPanel panelTorneo = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        panelTorneo.add(new JLabel("Torneo:"));
+        panelTorneo.add(cmbTorneo);
+
+        JPanel panelClasificacion = new JPanel(new BorderLayout());
+        panelClasificacion.add(panelTorneo, BorderLayout.NORTH);
+        panelClasificacion.add(new JScrollPane(tablaClasificacion), BorderLayout.CENTER);
+
+        JTabbedPane pestanas = new JTabbedPane();
+        pestanas.addTab("Clasificación del torneo", panelClasificacion);
+
+        JButton btnCerrar = new JButton("Cerrar");
+        JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        panelBotones.add(btnCerrar);
+        btnCerrar.addActionListener(evento -> dispose());
+
+        add(pestanas, BorderLayout.CENTER);
+        add(panelBotones, BorderLayout.SOUTH);
+        setSize(600, 450);
+    }
+
+    private void cargarClasificacion() {
+        modeloClasificacion.setRowCount(0);
+        Torneo torneo = (Torneo) cmbTorneo.getSelectedItem();
+        if (torneo == null) {
+            return;
+        }
+        for (Inscripcion inscripcion : inscripcionDAO.listarPorTorneo(torneo.getId())) {
+            Equipo equipo = equipoDAO.obtener(inscripcion.getEquipoId());
+            if (inscripcion.getPosicion() == null) {
+                modeloClasificacion.addRow(new Object[]{"Sin jugar", equipo.getNombre(), 0});
+            } else {
+                modeloClasificacion.addRow(new Object[]{inscripcion.getPosicion(), equipo.getNombre(), puntos(inscripcion.getPosicion())});
+            }
+        }
+    }
+
+    private int puntos(int posicion) {
+        return switch (posicion) {
+            case 1 ->
+                10;
+            case 2 ->
+                6;
+            case 3 ->
+                4;
+            default ->
+                1;
+        };
+    }
 }

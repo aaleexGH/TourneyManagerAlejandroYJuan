@@ -817,7 +817,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_mniTemaOscuroActionPerformed
 
     private void mniClasificacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniClasificacionActionPerformed
-        // TODO add your handling code here:
+        Torneo torneo = torneoSeleccionado();
+        int torneoId = (torneo == null) ? 0 : torneo.getId();
+        new DialogoClasificacion(this, torneoId).setVisible(true);
+
     }//GEN-LAST:event_mniClasificacionActionPerformed
 
     private void mniAcercaDeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniAcercaDeActionPerformed
