@@ -72,6 +72,14 @@ public class DialogoEquipo extends JDialog {
     private void guardar() {
         String nombre = txtNombre.getText().trim();
         String ciudad = txtCiudad.getText().trim();
+        if (nombre.isEmpty()) {
+            mostrarError("El nombre no puede estar vacío.");
+            return;
+        }
+        if (ciudad.isEmpty()) {
+            mostrarError("La ciudad no puede estar vacía.");
+            return;
+        }
 
         equipo.setNombre(nombre);
         equipo.setCiudad(ciudad);
@@ -84,6 +92,10 @@ public class DialogoEquipo extends JDialog {
         txtNombre.setText(equipo.getNombre());
         txtCiudad.setText(equipo.getCiudad());
         spnFundacion.setValue(equipo.getFundacion());
+    }
+
+    private void mostrarError(String mensaje) {
+        JOptionPane.showMessageDialog(this, mensaje, "Error", JOptionPane.ERROR_MESSAGE);
     }
 
     public boolean isGuardado() {

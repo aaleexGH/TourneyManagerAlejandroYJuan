@@ -82,6 +82,19 @@ public class DialogoJugador extends JDialog {
         String nick = txtNick.getText().trim();
         String nombre = txtNombre.getText().trim();
 
+        if (nick.isEmpty()) {
+            mostrarError("El nick no puede estar vacío.");
+            return;
+        }
+        if (nombre.isEmpty()) {
+            mostrarError("El nombre no puede estar vacío.");
+            return;
+        }
+        if (cmbRol.getSelectedItem() == null) {
+            mostrarError("No hay roles: añade uno en Edición → Catálogos.");
+            return;
+        }
+
         jugador.setNick(nick);
         jugador.setNombre(nombre);
         jugador.setEdad((Integer) spnEdad.getValue());
@@ -99,6 +112,10 @@ public class DialogoJugador extends JDialog {
                 cmbRol.setSelectedIndex(indice);
             }
         }
+    }
+
+    private void mostrarError(String mensaje) {
+        JOptionPane.showMessageDialog(this, mensaje, "Error", JOptionPane.ERROR_MESSAGE);
     }
 
     public boolean isGuardado() {
