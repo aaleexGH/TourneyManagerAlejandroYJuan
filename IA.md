@@ -1,4 +1,9 @@
 # Uso de IA en la distribución (B5)
+
+**Herramienta:** Claude (Anthropic).
+
+**Para qué:** adaptar a nuestro proyecto los comandos y la configuración de las diapositivas del RA7, y resolver errores al generar el JAR y el instalador.
+
 ## Qué hemos usado
 
 - **`build.xml`:** el objetivo `-post-jar` es el de la diapositiva 7, copiado tal cual. La IA nos dijo dónde pegarlo.
