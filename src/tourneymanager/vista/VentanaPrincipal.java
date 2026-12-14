@@ -76,6 +76,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         tablaInscripciones.setModel(modeloInscripciones);
         modeloJugadores = new JugadoresTableModel(new ArrayList<>(), new HashMap<>());
         tablaJugadores.setModel(modeloJugadores);
+        MouseAdapter dobleClic = new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent evento) {
+                if (evento.getClickCount() == 2) {
+                    editarSeleccionado();
+                }
+            }
+        };
+        tablaEquipos.addMouseListener(dobleClic);
+        tablaTorneos.addMouseListener(dobleClic);
+        tablaInscripciones.addMouseListener(dobleClic);
+
     }
 
     private void cargarDatos() {
@@ -412,6 +424,37 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         }
     }
 
+    private void editarSeleccionado() {
+        int pestana = tabPrincipal.getSelectedIndex();
+        if (pestana == 0) {
+            Equipo equipo = equipoSeleccionado();
+            if (equipo == null) {
+                return;
+            }
+            DialogoEquipo dialogo = new DialogoEquipo(this, equipo);
+            dialogo.setVisible(true);
+            if (dialogo.isGuardado()) {
+                if (!equipoDAO.actualizar(dialogo.getEquipo())) {
+                    mostrarError("Ya existe un equipo con ese nombre.");
+                }
+                cargarDatos();
+            }
+        } else if (pestana == 1) {
+            Torneo torneo = torneoSeleccionado();
+            if (torneo == null) {
+                return;
+            }
+            DialogoTorneo dialogo = new DialogoTorneo(this, torneo);
+            dialogo.setVisible(true);
+            if (dialogo.isGuardado()) {
+                if (!torneoDAO.actualizar(dialogo.getTorneo())) {
+                    mostrarError("No se ha podido guardar el torneo.");
+                }
+                cargarDatos();
+            }
+        }
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -722,7 +765,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_mniNuevoActionPerformed
 
     private void mniEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniEditarActionPerformed
-        // TODO add your handling code here:
+        editarSeleccionado();
     }//GEN-LAST:event_mniEditarActionPerformed
 
     private void mniEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniEliminarActionPerformed
