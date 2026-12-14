@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package tourneymanager.vista;
+
 import tourneymanager.modelo.Equipo;
 import java.awt.*;
 import javax.swing.*;
@@ -12,6 +13,7 @@ import javax.swing.*;
  * @author aleja
  */
 public class DialogoEquipo extends JDialog {
+
     private JTextField txtNombre;
     private JTextField txtCiudad;
     private JSpinner spnFundacion;
@@ -29,6 +31,8 @@ public class DialogoEquipo extends JDialog {
         if (equipoAEditar != null) {
             this.equipo = equipoAEditar;
             setTitle("Editar equipo");
+            rellenarCampos();
+
         } else {
             this.equipo = new Equipo();
             setTitle("Añadir equipo");
@@ -76,6 +80,17 @@ public class DialogoEquipo extends JDialog {
         dispose();
     }
 
-    public boolean isGuardado() { return guardado; }
-    public Equipo getEquipo() { return equipo; }
+    private void rellenarCampos() {
+        txtNombre.setText(equipo.getNombre());
+        txtCiudad.setText(equipo.getCiudad());
+        spnFundacion.setValue(equipo.getFundacion());
+    }
+
+    public boolean isGuardado() {
+        return guardado;
+    }
+
+    public Equipo getEquipo() {
+        return equipo;
+    }
 }
