@@ -121,12 +121,5 @@ Clasificación de un torneo y ranking global:
 
 ![Base de datos después de desinstalar](capturas/muestraBD.png)
 
-## 7. Métodos de empaquetado
 
-| Método | Qué es | Ventajas | Inconvenientes | Cuándo conviene |
-|---|---|---|---|---|
-| JAR normal | | | | |
-| JAR con dependencias | | | | |
-| Imagen de aplicación (jpackage app-image) | | | | |
-| Instalador nativo (Inno Setup) | | | | |
 
