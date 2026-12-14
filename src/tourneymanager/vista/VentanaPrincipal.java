@@ -421,6 +421,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 }
                 cargarDatos();
             }
+        } else {
+            DialogoInscripcion dialogo = new DialogoInscripcion(this, null);
+            dialogo.setVisible(true);
+            if (dialogo.isGuardado()) {
+                if (inscripcionDAO.insertar(dialogo.getInscripcion()) == -1) {
+                    mostrarError("No se puede inscribir: el torneo ya tiene 16 equipos, esa posición está ocupada o el equipo ya está inscrito.");
+                }
+                cargarDatos();
+            }
         }
     }
 
@@ -453,11 +462,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 cargarDatos();
             }
         } else {
-            DialogoInscripcion dialogo = new DialogoInscripcion(this, null);
+            Inscripcion inscripcion = inscripcionSeleccionada();
+            if (inscripcion == null) {
+                return;
+            }
+            DialogoInscripcion dialogo = new DialogoInscripcion(this, inscripcion);
             dialogo.setVisible(true);
             if (dialogo.isGuardado()) {
-                if (inscripcionDAO.insertar(dialogo.getInscripcion()) == -1) {
-                    mostrarError("No se puede inscribir: el torneo ya tiene 16 equipos, esa posición está ocupada o el equipo ya está inscrito.");
+                if (!inscripcionDAO.actualizar(dialogo.getInscripcion())) {
+                    mostrarError("No se puede guardar: esa posición está ocupada o el equipo ya está inscrito en ese torneo.");
                 }
                 cargarDatos();
             }

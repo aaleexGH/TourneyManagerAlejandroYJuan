@@ -20,6 +20,8 @@ public class DialogoInscripcion extends JDialog {
 
     private JComboBox<Equipo> cmbEquipo;
     private JComboBox<Torneo> cmbTorneo;
+    private JCheckBox chkSinJugar;
+    private JSpinner spnPosicion;
     private JButton btnGuardar;
     private JButton btnCancelar;
 
@@ -34,6 +36,7 @@ public class DialogoInscripcion extends JDialog {
         if (inscripcionAEditar != null) {
             this.inscripcion = inscripcionAEditar;
             setTitle("Editar inscripción");
+            rellenarCampos();
         } else {
             this.inscripcion = new Inscripcion();
             setTitle("Inscribir equipo en torneo");
@@ -57,6 +60,17 @@ public class DialogoInscripcion extends JDialog {
         }
         panelCampos.add(new JLabel("Torneo:"));
         panelCampos.add(cmbTorneo);
+
+        chkSinJugar = new JCheckBox("Sin jugar", true);
+        panelCampos.add(new JLabel("Posición final:"));
+        panelCampos.add(chkSinJugar);
+
+        spnPosicion = new JSpinner(new SpinnerNumberModel(1, 1, 16, 1));
+        spnPosicion.setEnabled(false);
+        panelCampos.add(new JLabel(""));
+        panelCampos.add(spnPosicion);
+
+        chkSinJugar.addItemListener(evento -> spnPosicion.setEnabled(!chkSinJugar.isSelected()));
 
         btnGuardar = new JButton("Guardar");
         btnCancelar = new JButton("Cancelar");
@@ -82,8 +96,32 @@ public class DialogoInscripcion extends JDialog {
 
         inscripcion.setEquipoId(equipo.getId());
         inscripcion.setTorneoId(torneo.getId());
+        if (chkSinJugar.isSelected()) {
+            inscripcion.setPosicion(null);
+        } else {
+            inscripcion.setPosicion((Integer) spnPosicion.getValue());
+        }
         guardado = true;
         dispose();
+    }
+
+    private void rellenarCampos() {
+        for (int indice = 0; indice < cmbEquipo.getItemCount(); indice++) {
+            if (cmbEquipo.getItemAt(indice).getId() == inscripcion.getEquipoId()) {
+                cmbEquipo.setSelectedIndex(indice);
+            }
+        }
+        for (int indice = 0; indice < cmbTorneo.getItemCount(); indice++) {
+            if (cmbTorneo.getItemAt(indice).getId() == inscripcion.getTorneoId()) {
+                cmbTorneo.setSelectedIndex(indice);
+            }
+        }
+        if (inscripcion.getPosicion() == null) {
+            chkSinJugar.setSelected(true);
+        } else {
+            chkSinJugar.setSelected(false);
+            spnPosicion.setValue(inscripcion.getPosicion());
+        }
     }
 
     private void mostrarError(String mensaje) {
