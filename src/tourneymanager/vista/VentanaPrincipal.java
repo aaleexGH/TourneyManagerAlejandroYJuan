@@ -452,6 +452,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 }
                 cargarDatos();
             }
+        } else {
+            DialogoInscripcion dialogo = new DialogoInscripcion(this, null);
+            dialogo.setVisible(true);
+            if (dialogo.isGuardado()) {
+                if (inscripcionDAO.insertar(dialogo.getInscripcion()) == -1) {
+                    mostrarError("No se puede inscribir: el torneo ya tiene 16 equipos, esa posición está ocupada o el equipo ya está inscrito.");
+                }
+                cargarDatos();
+            }
         }
     }
 
