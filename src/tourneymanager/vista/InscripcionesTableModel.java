@@ -11,7 +11,7 @@ import javax.swing.table.AbstractTableModel;
 
 /**
  *
- * @author aleja
+ * @author Alejandro y Juan
  */
 public class InscripcionesTableModel extends AbstractTableModel {
 

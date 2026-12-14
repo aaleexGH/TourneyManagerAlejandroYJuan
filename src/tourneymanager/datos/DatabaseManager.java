@@ -20,7 +20,7 @@ import java.time.LocalDate;
 
 /**
  *
- * @author aleja
+ * @author Alejandro y Juan
  */
 public class DatabaseManager {
 

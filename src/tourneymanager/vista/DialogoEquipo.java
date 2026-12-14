@@ -10,7 +10,7 @@ import javax.swing.*;
 
 /**
  *
- * @author aleja
+ * @author Alejandro y Juan
  */
 public class DialogoEquipo extends JDialog {
 

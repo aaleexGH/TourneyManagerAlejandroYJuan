@@ -10,10 +10,11 @@ import tourneymanager.modelo.Torneo;
 import java.awt.*;
 import java.time.LocalDate;
 import javax.swing.*;
+import java.time.format.DateTimeParseException;
 
 /**
  *
- * @author aleja
+ * @author Alejandro y Juan
  */
 public class DialogoTorneo extends JDialog {
 
@@ -88,11 +89,27 @@ public class DialogoTorneo extends JDialog {
         String nombre = txtNombre.getText().trim();
         String fecha = txtFecha.getText().trim();
         String textoPremio = txtPremio.getText().trim().replace(',', '.');
+        if (nombre.isEmpty()) {
+            mostrarError("El nombre no puede estar vacío.");
+            return;
+        }
+        if (cmbJuego.getSelectedItem() == null) {
+            mostrarError("No hay juegos: añade uno en Edición → Catálogos.");
+            return;
+        }
+        if (!fechaValida(fecha)) {
+            mostrarError("La fecha tiene que ser AAAA-MM-DD (por ejemplo, 2026-12-20).");
+            return;
+        }
         double premio;
         try {
             premio = Double.parseDouble(textoPremio);
         } catch (NumberFormatException error) {
             mostrarError("El premio tiene que ser un número.");
+            return;
+        }
+        if (premio < 0) {
+            mostrarError("El premio no puede ser negativo.");
             return;
         }
 
@@ -103,6 +120,15 @@ public class DialogoTorneo extends JDialog {
         torneo.setOnline(chkOnline.isSelected());
         guardado = true;
         dispose();
+    }
+
+    private boolean fechaValida(String texto) {
+        try {
+            LocalDate.parse(texto);
+            return true;
+        } catch (DateTimeParseException error) {
+            return false;
+        }
     }
 
     private void rellenarCampos() {

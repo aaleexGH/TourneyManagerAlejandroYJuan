@@ -6,7 +6,7 @@ package tourneymanager.modelo;
 
 /**
  *
- * @author aleja
+ * @author Alejandro y Juan
  */
 public class Rol {
 

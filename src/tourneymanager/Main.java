@@ -12,7 +12,7 @@ import javax.swing.UIManager;
 
 /**
  *
- * @author aleja
+ * @author Alejandro y Juan
  */
 public class Main {
 

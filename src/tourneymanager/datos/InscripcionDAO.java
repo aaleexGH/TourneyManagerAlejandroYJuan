@@ -11,7 +11,7 @@ import java.util.List;
 
 /**
  *
- * @author aleja
+ * @author Alejandro y Juan
  */
 public class InscripcionDAO {
 

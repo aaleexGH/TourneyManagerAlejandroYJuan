@@ -35,7 +35,7 @@ import java.io.PrintWriter;
 
 /**
  *
- * @author aleja
+ * @author Alejandro y Juan
  */
 public class VentanaPrincipal extends javax.swing.JFrame {
 

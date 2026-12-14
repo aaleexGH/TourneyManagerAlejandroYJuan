@@ -10,7 +10,7 @@ import java.util.Map;
 
 /**
  *
- * @author aleja
+ * @author Alejandro y Juan
  */
 public class EstadisticasDAO {
 
