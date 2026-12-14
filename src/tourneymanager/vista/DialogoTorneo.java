@@ -36,6 +36,7 @@ public class DialogoTorneo extends JDialog {
         if (torneoAEditar != null) {
             this.torneo = torneoAEditar;
             setTitle("Editar torneo");
+            rellenarCampos();
         } else {
             this.torneo = new Torneo();
             setTitle("Añadir torneo");
@@ -102,6 +103,18 @@ public class DialogoTorneo extends JDialog {
         torneo.setOnline(chkOnline.isSelected());
         guardado = true;
         dispose();
+    }
+
+    private void rellenarCampos() {
+        txtNombre.setText(torneo.getNombre());
+        txtFecha.setText(torneo.getFecha());
+        txtPremio.setText(String.valueOf(torneo.getPremio()));
+        chkOnline.setSelected(torneo.isOnline());
+        for (int indice = 0; indice < cmbJuego.getItemCount(); indice++) {
+            if (cmbJuego.getItemAt(indice).getId() == torneo.getJuegoId()) {
+                cmbJuego.setSelectedIndex(indice);
+            }
+        }
     }
 
     private void mostrarError(String mensaje) {
