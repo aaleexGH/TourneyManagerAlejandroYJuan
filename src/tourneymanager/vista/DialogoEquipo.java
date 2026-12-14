@@ -7,6 +7,7 @@ package tourneymanager.vista;
 import tourneymanager.modelo.Equipo;
 import java.awt.*;
 import javax.swing.*;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
  *
@@ -17,10 +18,13 @@ public class DialogoEquipo extends JDialog {
     private JTextField txtNombre;
     private JTextField txtCiudad;
     private JSpinner spnFundacion;
+    private JButton btnLogo;
+    private JLabel lblLogo;
     private JButton btnGuardar;
     private JButton btnCancelar;
 
     private Equipo equipo;
+    private String rutaLogo;
     private boolean guardado = false;
 
     public DialogoEquipo(Frame parent, Equipo equipoAEditar) {
@@ -54,19 +58,47 @@ public class DialogoEquipo extends JDialog {
         spnFundacion = new JSpinner(new SpinnerNumberModel(2020, 1990, 2100, 1));
         panelCampos.add(new JLabel("Fundación:"));
         panelCampos.add(spnFundacion);
+        btnLogo = new JButton("Elegir logo");
+        panelCampos.add(new JLabel("Logo:"));
+        panelCampos.add(btnLogo);
+        lblLogo = new JLabel("Sin logo", JLabel.CENTER);
+        JScrollPane scrollLogo = new JScrollPane(lblLogo);
+        scrollLogo.setPreferredSize(new Dimension(200, 160));
 
         btnGuardar = new JButton("Guardar");
         btnCancelar = new JButton("Cancelar");
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         panelBotones.add(btnCancelar);
         panelBotones.add(btnGuardar);
+        btnLogo.addActionListener(evento -> elegirLogo());
 
         btnGuardar.addActionListener(evento -> guardar());
         btnCancelar.addActionListener(evento -> dispose());
 
         add(panelCampos, BorderLayout.CENTER);
+        add(scrollLogo, BorderLayout.EAST);
         add(panelBotones, BorderLayout.SOUTH);
         pack();
+    }
+
+    private void elegirLogo() {
+        JFileChooser selector = new JFileChooser();
+        selector.setDialogTitle("Elegir logo del equipo");
+        selector.setFileFilter(new FileNameExtensionFilter("Imágenes (png, jpg, gif)", "png", "jpg", "jpeg", "gif"));
+        if (selector.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
+            mostrarLogo(selector.getSelectedFile().getAbsolutePath());
+        }
+    }
+
+    private void mostrarLogo(String ruta) {
+        rutaLogo = ruta;
+        if (ruta == null) {
+            lblLogo.setIcon(null);
+            lblLogo.setText("Sin logo");
+        } else {
+            lblLogo.setIcon(new ImageIcon(ruta));
+            lblLogo.setText("");
+        }
     }
 
     private void guardar() {
@@ -84,6 +116,7 @@ public class DialogoEquipo extends JDialog {
         equipo.setNombre(nombre);
         equipo.setCiudad(ciudad);
         equipo.setFundacion((Integer) spnFundacion.getValue());
+        equipo.setLogo(rutaLogo);
         guardado = true;
         dispose();
     }
@@ -92,6 +125,7 @@ public class DialogoEquipo extends JDialog {
         txtNombre.setText(equipo.getNombre());
         txtCiudad.setText(equipo.getCiudad());
         spnFundacion.setValue(equipo.getFundacion());
+        mostrarLogo(equipo.getLogo());
     }
 
     private void mostrarError(String mensaje) {
